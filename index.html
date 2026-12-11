@@ -1,4 +1,11 @@
-<!doctype html><html lang="zh-CN" data-period="morning"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>静态托管预览 · 2026-12-11</title><style>@font-face{font-family:"AyaHand";src:url("./assets/aya-hand.woff2") format("woff2");font-weight:400;font-display:swap}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>绫语外拍签 · 西安 Cosplay 外拍参考（2026-12-11）</title>
+<style>@font-face{font-family:"AyaHand";src:url("./assets/aya-hand.woff2") format("woff2");font-weight:400;font-display:swap}
 
 :root{
   color-scheme:light;
@@ -15,48 +22,25 @@
   --memo-bg:#f4edf9;
   --memo-tape:rgba(182,142,80,.28);
   --rule:rgba(176,146,114,.19);
-  --backdrop-bg:#d6d0df;
-  --ambient-glow:radial-gradient(circle at 84% 12%,rgba(255,244,214,.28),transparent 54%);
+  --backdrop-bg:#dce4ef;
+  --ambient-glow:radial-gradient(circle at 82% 8%,rgba(255,248,228,.42),transparent 55%);
   --lamp-glow:none;
-  --note-shadow:0 12px 30px rgba(48,42,74,.16),0 2px 7px rgba(48,42,74,.08);
+  --note-shadow:0 12px 30px rgba(46,56,88,.14),0 2px 7px rgba(46,56,88,.07);
   --hand:"AyaHand","STKaiti","KaiTi","SimSun",cursive,serif;
   --sans:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;
   --paper:url("./assets/paper.webp");
   --note-print:url("./assets/note-print.webp");
   --clip-print:url("./assets/clip-print.webp");
-  --portrait:none;
-}
-
-:root[data-period="morning"]{
-  --backdrop-bg:#dce4ef;
-  --ambient-glow:radial-gradient(circle at 82% 8%,rgba(255,248,228,.42),transparent 55%);
-  --note-shadow:0 12px 30px rgba(46,56,88,.14),0 2px 7px rgba(46,56,88,.07);
-}
-
-:root[data-period="noon"]{
-  --backdrop-bg:#dfd7ce;
-  --ambient-glow:radial-gradient(circle at 80% 10%,rgba(255,235,196,.36),transparent 55%);
-  --note-shadow:0 12px 30px rgba(66,54,48,.14),0 2px 7px rgba(66,54,48,.07);
-}
-
-:root[data-period="night"]{
-  --paper-bg:#fdf4dc;
-  --clip-bg:#e6e4f2;
-  --clip-card:#faf8fd;
-  --memo-bg:#f1e8f8;
-  --backdrop-bg:#22243c;
-  --ambient-glow:radial-gradient(circle at 80% 12%,rgba(255,220,160,.18),transparent 54%),radial-gradient(circle at 20% 80%,rgba(44,48,88,.34),transparent 62%);
-  --lamp-glow:radial-gradient(ellipse 68% 42% at 76% 4%,rgba(255,224,158,.18),transparent 72%);
-  --note-shadow:0 14px 36px rgba(16,17,36,.36),0 3px 9px rgba(16,17,36,.18);
+  --portrait:url("./assets/hero.webp");
 }
 
 *{box-sizing:border-box}
-html,body{margin:0;padding:0;min-height:100%;width:100%}
+html{scroll-behavior:smooth}
+html,body{margin:0;padding:0;min-height:100%;width:100%;overflow-x:clip}
 body{
   color:var(--ink);
   background:var(--backdrop-bg);
   font-family:var(--sans);
-  overflow-x:clip;
 }
 
 body::before{
@@ -64,7 +48,9 @@ body::before{
   position:fixed;
   inset:0;
   z-index:-2;
-  background:var(--backdrop-bg) var(--portrait) left center / cover no-repeat;
+  background:var(--portrait) 0% center / auto 100% no-repeat;
+  -webkit-mask-image:linear-gradient(90deg,#000 72%,transparent 96%);
+  mask-image:linear-gradient(90deg,#000 72%,transparent 96%);
 }
 
 body::after{
@@ -76,10 +62,14 @@ body::after{
   background:var(--ambient-glow);
 }
 
+.hero-banner{
+  display:none;
+}
+
 main{
-  width:min(52%,820px);
+  width:min(47%,700px);
   margin-left:auto;
-  margin-right:clamp(20px,2.8vw,56px);
+  margin-right:clamp(20px,2.8vw,48px);
   padding:clamp(28px,4.5vh,52px) 0 64px;
 }
 
@@ -103,7 +93,7 @@ main{
 
 .note-sheet{
   position:relative;
-  padding:30px clamp(24px,3.6vw,52px) 28px;
+  padding:30px clamp(24px,3.6vw,50px) 28px;
   border-radius:8px 8px 18px 8px;
   border:1px solid rgba(182,150,114,.28);
   background:
@@ -115,7 +105,6 @@ main{
   overflow-wrap:anywhere;
 }
 
-/* Cute pastel kitty & blossom border print on the sticky note */
 .note-sheet::before{
   content:"";
   position:absolute;
@@ -127,7 +116,6 @@ main{
   opacity:.82;
 }
 
-/* Soft folded bottom-right paper corner */
 .note-sheet::after{
   content:"";
   position:absolute;
@@ -140,7 +128,6 @@ main{
   border-top-left-radius:6px;
 }
 
-/* Minimalist matte cat-ear metal paperclip at top-right */
 .cat-clip{
   position:absolute;
   top:-16px;
@@ -158,7 +145,7 @@ main{
   display:flex;
   align-items:center;
   flex-wrap:wrap;
-  gap:10px;
+  gap:8px 10px;
   padding-right:clamp(54px,6vw,74px);
   margin-bottom:14px;
   font-size:12px;
@@ -170,7 +157,7 @@ main{
   letter-spacing:.02em;
 }
 
-.edition-pill{
+.edition-pill,.archive-btn{
   display:inline-flex;
   align-items:center;
   gap:5px;
@@ -183,6 +170,19 @@ main{
   letter-spacing:.03em;
 }
 
+.archive-btn{
+  cursor:pointer;
+  font-family:var(--sans);
+  background:rgba(115,110,199,.11);
+  border-color:rgba(115,110,199,.28);
+  color:#524b8a;
+  transition:background .15s ease;
+}
+
+.archive-btn:hover{
+  background:rgba(115,110,199,.2);
+}
+
 .edition-pill .star{
   color:var(--accent-pink);
   font-size:11px;
@@ -190,7 +190,7 @@ main{
 
 .note-sheet h1{
   font-family:var(--hand);
-  font-size:clamp(32px,2.85vw,39px);
+  font-size:clamp(30px,2.7vw,38px);
   font-weight:400;
   color:#58453a;
   margin:8px 0 10px;
@@ -199,7 +199,7 @@ main{
 
 .hand{
   font-family:var(--hand);
-  font-size:clamp(22px,1.85vw,26px);
+  font-size:clamp(21px,1.8vw,25px);
   line-height:1.82;
   letter-spacing:.01em;
   background:repeating-linear-gradient(transparent 0 calc(1.82em - 1px),var(--rule) calc(1.82em - 1px) 1.82em);
@@ -208,37 +208,12 @@ main{
 .hand p{margin:0}
 .hand p+p{padding-top:.9em}
 
-.hand p.rinpen{
-  font-size:.86em;
-  line-height:1.88;
-  letter-spacing:0;
-  padding-top:.85em;
-  position:relative;
-}
-
-.rinpen img{
-  display:inline-block;
-  height:1.25em;
-  width:auto;
-  max-width:100%;
-  vertical-align:-.22em;
-}
-
-.note-text{
-  position:absolute;
-  width:1px;
-  height:1px;
-  overflow:hidden;
-  clip-path:inset(50%);
-}
-
-/* Signature, stamp & optional mini sticky note */
 .sign-row{
   display:flex;
   align-items:flex-end;
   justify-content:space-between;
   gap:16px;
-  margin-top:24px;
+  margin-top:22px;
   padding-top:8px;
 }
 
@@ -282,7 +257,6 @@ main{
   color:#6c5c94;
 }
 
-/* Inline sticky-note sticker attached to clippings items (warm butter-cream over cool lavender sheet) */
 .clip-memo{
   flex:none;
   padding:13px 14px 11px;
@@ -291,7 +265,7 @@ main{
   border-radius:3px 3px 9px 3px;
   box-shadow:0 5px 14px rgba(48,42,74,.11);
   transform:rotate(1.2deg);
-  font-size:17px;
+  font-size:16px;
   line-height:1.56;
   color:#483c36;
 }
@@ -308,10 +282,6 @@ main{
   color:#8a6236;
 }
 
-:root[data-period="night"] .clip-memo{
-  background:linear-gradient(180deg,rgba(255,234,188,.3) 0,transparent 36px),#fcf3dc;
-}
-
 .signature-block{
   display:flex;
   flex-direction:column;
@@ -321,26 +291,19 @@ main{
   flex-shrink:0;
 }
 
-.autograph-img{
-  display:block;
-  width:clamp(195px,21vw,265px);
-  height:auto;
-  filter:drop-shadow(0 1px 2px rgba(59,53,86,.1));
-}
-
 .stamp{
   display:inline-flex;
   align-items:center;
   gap:5px;
-  padding:3px 9px;
+  padding:4px 10px;
   border:1.5px solid rgba(176,102,138,.58);
   border-radius:6px;
   color:#9c5379;
-  font-size:11px;
+  font-size:12px;
   font-family:var(--sans);
   letter-spacing:.06em;
   transform:rotate(-3.5deg);
-  background:rgba(255,250,252,.65);
+  background:rgba(255,250,252,.72);
   white-space:nowrap;
 }
 
@@ -350,17 +313,17 @@ main{
   flex-shrink:0;
 }
 
-/* Loose-leaf clippings sheet (Cool misty lavender-periwinkle contrast + side prints) */
+/* Clippings sheet */
 .clippings{
   position:relative;
   margin:0 4px;
-  padding:30px clamp(26px,4vw,52px) 34px;
+  padding:28px clamp(24px,3.8vw,48px) 34px;
   border-radius:10px;
   border:1px solid rgba(118,108,186,.26);
   border-top:3px solid rgba(115,110,199,.5);
   background-color:var(--clip-bg);
   background-image:
-    linear-gradient(90deg,rgba(232,229,245,.16),rgba(244,242,251,.84) 17%,rgba(244,242,251,.86) 83%,rgba(232,229,245,.16)),
+    linear-gradient(90deg,rgba(232,229,245,.16),rgba(244,242,251,.86) 16%,rgba(244,242,251,.88) 84%,rgba(232,229,245,.16)),
     var(--clip-print);
   background-size:100% 100%,100% auto;
   background-repeat:no-repeat,repeat-y;
@@ -388,32 +351,93 @@ main{
 }
 
 .scope{
-  margin:6px 0 18px;
+  margin:6px 0 14px;
 }
 
-article,.briefs,.gallery{
-  padding:22px 0;
-  border-top:1px dashed rgba(115,110,199,.28);
+/* Quick Jump Nav */
+.jump-nav{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:0 0 18px;
+  padding:10px 12px;
+  border-radius:10px;
+  background:rgba(255,255,255,.68);
+  border:1px solid rgba(115,110,199,.18);
 }
 
-.gallery h2,.briefs h2{
+.jump-pill{
+  display:inline-flex;
+  align-items:center;
+  padding:4px 11px;
+  border-radius:999px;
+  background:rgba(115,110,199,.1);
+  color:#4c4476;
+  font-size:13px;
+  text-decoration:none;
+  transition:background .15s ease,transform .15s ease;
+}
+
+.jump-pill:hover{
+  background:rgba(115,110,199,.22);
+  transform:translateY(-1px);
+  text-decoration:none;
+}
+
+.sec-block{
+  scroll-margin-top:14px;
+}
+
+.sec-title{
   font-family:var(--hand);
-  font-size:24px;
+  font-size:25px;
   font-weight:400;
   color:#4c4476;
   margin:0 0 14px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.sec-sub{
+  font-family:var(--sans);
+  font-size:12px;
+  color:var(--muted);
+  font-weight:400;
+}
+
+.cos-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin:0 0 8px;
+}
+
+.cos-tag{
+  display:inline-block;
+  padding:2px 8px;
+  border-radius:6px;
+  font-size:11.5px;
+  background:rgba(200,108,147,.11);
+  border:1px solid rgba(200,108,147,.25);
+  color:#8f3c63;
+}
+
+article,.briefs,.gallery,.master-section{
+  padding:22px 0;
+  border-top:1px dashed rgba(115,110,199,.28);
 }
 
 /* Polaroid cards */
 .polaroid-grid{
   display:grid;
-  grid-template-columns:1fr;
-  gap:24px;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
 }
 
 .polaroid{
   position:relative;
-  padding:12px 12px 16px;
+  padding:11px 11px 14px;
   background:#ffffff;
   border:1px solid rgba(115,110,199,.16);
   border-radius:3px;
@@ -426,16 +450,16 @@ article,.briefs,.gallery{
   position:absolute;
   top:-9px;
   left:50%;
-  width:68px;
-  height:17px;
+  width:64px;
+  height:16px;
   transform:translateX(-50%) rotate(-1.5deg);
   background:rgba(154,144,216,.34);
   border-inline:1px solid rgba(255,255,255,.5);
   pointer-events:none;
 }
 
-.polaroid:nth-child(odd){transform:rotate(-0.85deg)}
-.polaroid:nth-child(even){transform:rotate(0.75deg)}
+.polaroid:nth-child(odd){transform:rotate(-0.6deg)}
+.polaroid:nth-child(even){transform:rotate(0.6deg)}
 .polaroid:hover{
   transform:rotate(0deg) translateY(-2px);
   box-shadow:0 10px 24px rgba(48,42,74,.15);
@@ -449,8 +473,10 @@ article,.briefs,.gallery{
 .polaroid img{
   display:block;
   width:100%;
-  height:auto;
+  max-height:420px;
+  object-fit:contain;
   border-radius:2px;
+  cursor:zoom-in;
 }
 
 .polaroid figcaption{
@@ -459,28 +485,50 @@ article,.briefs,.gallery{
 
 .print-note{
   display:flex;
-  gap:16px;
-  align-items:baseline;
-  justify-content:space-between;
+  flex-direction:column;
+  gap:6px;
   padding:8px 2px 0;
 }
 
 .print-note p{
-  font-size:15px;
-  line-height:1.75;
+  font-size:14.5px;
+  line-height:1.7;
   margin:0;
 }
 
 .print-note a{
-  white-space:nowrap;
+  align-self:flex-start;
+  overflow-wrap:anywhere;
+}
+
+.zoom-btn{
+  display:block;
+  width:100%;
+  padding:0;
+  border:0;
+  background:none;
+  font:inherit;
+  color:inherit;
+  text-align:left;
+  cursor:zoom-in;
+}
+
+.zoom-btn:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:2px;
+  border-radius:4px;
 }
 
 /* Stories */
 .pictured{
   display:grid;
-  grid-template-columns:minmax(0,.92fr) minmax(0,1fr);
-  gap:22px;
+  grid-template-columns:minmax(0,.9fr) minmax(0,1fr);
+  gap:20px;
   align-items:center;
+}
+
+.pictured > *, .storycopy{
+  min-width:0;
 }
 
 article figure{
@@ -494,7 +542,10 @@ article figure{
 article figure img{
   display:block;
   width:100%;
-  height:auto;
+  max-height:480px;
+  object-fit:contain;
+  background:#f8f7fc;
+  cursor:zoom-in;
 }
 
 article figcaption{
@@ -503,15 +554,15 @@ article figcaption{
 
 article h2{
   font-family:var(--hand);
-  font-size:25px;
+  font-size:24px;
   font-weight:400;
   color:#403860;
-  margin:4px 0 9px;
+  margin:4px 0 8px;
   line-height:1.38;
 }
 
 .storycopy p,.briefs p{
-  font-size:16px;
+  font-size:15.5px;
   line-height:1.8;
   margin:8px 0;
 }
@@ -524,7 +575,6 @@ article h2{
   color:#463f6b;
 }
 
-/* Side-by-side or tucked placement for clippings stickers */
 article.has-note:not(.pictured){
   display:grid;
   grid-template-columns:minmax(0,1fr) minmax(200px,245px);
@@ -532,36 +582,115 @@ article.has-note:not(.pictured){
   align-items:start;
 }
 
-article.has-note:not(.pictured) .clip-memo{
-  margin-top:10px;
-}
-
 .pictured.has-note .clip-memo{
   margin-top:14px;
   max-width:340px;
-  transform:rotate(-1deg);
+  transform:rotate(-0.8deg);
 }
 
-.polaroid .clip-memo{
-  margin-top:12px;
-  transform:rotate(0.8deg);
-}
-
-.brief-item.has-note{
+/* Master Photography Gallery Showcase */
+.master-grid{
   display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(185px,230px);
-  gap:18px;
-  align-items:start;
-  margin:14px 0;
+  grid-template-columns:1fr;
+  gap:20px;
 }
 
-.brief-item.has-note p{
+.master-card{
+  background:linear-gradient(160deg,#29253b,#1d1b2c);
+  color:#eeeaf7;
+  border:1px solid rgba(226,196,136,.3);
+  border-radius:12px;
+  padding:18px;
+  box-shadow:0 10px 26px rgba(24,21,38,.2);
+}
+
+.master-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:12px;
+}
+
+.master-nameplate{
+  font-family:var(--hand);
+  font-size:24px;
+  color:#f2d294;
   margin:0;
 }
 
-.brief-item.has-note .clip-memo{
-  margin-top:2px;
-  transform:rotate(1deg);
+.master-style{
+  font-size:12px;
+  padding:2px 9px;
+  border-radius:999px;
+  background:rgba(242,210,148,.13);
+  border:1px solid rgba(242,210,148,.3);
+  color:#f2d294;
+}
+
+.master-frame{
+  margin:0 0 14px;
+  padding:8px;
+  background:#141320;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:6px;
+}
+
+.master-frame img{
+  display:block;
+  width:100%;
+  max-height:460px;
+  object-fit:contain;
+  border-radius:4px;
+  cursor:zoom-in;
+}
+
+.master-frame figcaption{
+  color:#a8a2bf;
+  padding:6px 4px 0;
+  font-size:12.5px;
+}
+
+.master-points{
+  display:grid;
+  gap:8px;
+  font-size:14.5px;
+  line-height:1.75;
+}
+
+.master-points p{
+  margin:0;
+}
+
+.master-point-label{
+  display:inline-block;
+  margin-right:6px;
+  padding:1px 7px;
+  border-radius:4px;
+  font-size:12px;
+  background:rgba(154,144,216,.2);
+  color:#d9d4ff;
+}
+
+.master-card a{
+  display:inline-block;
+  margin-top:10px;
+  color:#f2cf8d;
+  text-decoration-color:rgba(242,207,141,.45);
+}
+
+.sheet-footer{
+  margin-top:22px;
+  padding-top:14px;
+  border-top:1px dashed rgba(115,110,199,.28);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  font-size:12.5px;
+  color:var(--muted);
 }
 
 a{
@@ -576,20 +705,130 @@ a:hover,a:focus-visible{
   text-decoration-color:var(--link);
 }
 
+/* Lightbox & Archive Modal (<dialog>) */
+dialog.lightbox-dialog,dialog.archive-dialog{
+  margin:auto;
+  padding:0;
+  border:none;
+  background:transparent;
+  max-width:96vw;
+  max-height:94vh;
+  overflow:visible;
+  color:var(--ink);
+}
+
+dialog.lightbox-dialog::backdrop,dialog.archive-dialog::backdrop{
+  background:rgba(20,18,32,.86);
+  backdrop-filter:blur(4px);
+}
+
+.lightbox-wrap{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.lightbox-img{
+  max-width:94vw;
+  max-height:86vh;
+  object-fit:contain;
+  border-radius:6px;
+  box-shadow:0 16px 40px rgba(0,0,0,.45);
+}
+
+.lightbox-close,.modal-close{
+  position:absolute;
+  top:10px;
+  right:10px;
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.25);
+  background:rgba(36,33,54,.86);
+  color:#fff;
+  font-size:20px;
+  line-height:1;
+  cursor:pointer;
+}
+
+.modal-card{
+  position:relative;
+  width:min(460px,92vw);
+  max-height:80vh;
+  overflow:auto;
+  padding:22px 20px;
+  border-radius:12px;
+  background:#fffaf0;
+  border:1px solid rgba(182,150,114,.35);
+  color:var(--ink);
+  box-shadow:0 18px 42px rgba(0,0,0,.35);
+}
+
+.modal-card h3{
+  font-family:var(--hand);
+  font-size:24px;
+  font-weight:400;
+  margin:0 0 12px;
+  padding-right:34px;
+}
+
+.archive-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  gap:10px;
+}
+
+.archive-list li{
+  padding:10px 12px;
+  border-radius:8px;
+  background:rgba(115,110,199,.08);
+  border:1px solid rgba(115,110,199,.18);
+  font-size:14px;
+}
+
+.archive-link{
+  display:block;
+  color:inherit;
+  text-decoration:none;
+}
+
+.archive-link:hover .archive-title{
+  text-decoration:underline;
+  color:var(--link);
+}
+
 @media (max-width:850px){
-  body::before{
-    height:clamp(250px,38vh,360px);
-    bottom:auto;
-    background-position:24% 16%;
-  }
-  body::after{
+  body::before,body::after{
     display:none;
+  }
+  .hero-banner{
+    display:block;
+    width:100%;
+    aspect-ratio:4 / 3;
+    max-height:420px;
+    overflow:hidden;
+    border-radius:0 0 22px 22px;
+    box-shadow:0 8px 22px rgba(42,36,68,.16);
+    background:#dce4ef;
+  }
+  .hero-banner img{
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center 16%;
+    cursor:zoom-in;
   }
   main{
     width:100%;
     max-width:680px;
-    margin:0 auto;
-    padding:clamp(216px,33vh,305px) 12px 44px;
+    margin:-22px auto 0;
+    padding:0 12px 44px;
+    position:relative;
+    z-index:2;
   }
   .note-wrap{
     width:100%;
@@ -599,7 +838,7 @@ a:hover,a:focus-visible{
     transform:rotate(0.45deg);
   }
   .note-sheet{
-    padding:24px 20px 22px;
+    padding:22px 18px 20px;
   }
   .note-sheet::before{
     inset:6px;
@@ -618,82 +857,337 @@ a:hover,a:focus-visible{
   .mini-memo{
     flex:none;
     max-width:100%;
-    transform:rotate(-0.8deg);
+    transform:rotate(-0.6deg);
   }
   .signature-block{
     align-items:flex-end;
   }
-  .autograph-img{
-    width:clamp(165px,45vw,220px);
-  }
-}
-
-@media (max-width:680px){
-  article.has-note:not(.pictured),
-  .brief-item.has-note{
-    grid-template-columns:1fr;
-    gap:12px;
-  }
-  article.has-note:not(.pictured) .clip-memo,
-  .pictured.has-note .clip-memo,
-  .brief-item.has-note .clip-memo,
-  .polaroid .clip-memo{
-    max-width:100%;
-    margin-top:6px;
-    transform:rotate(-0.5deg);
-  }
-}
-
-@media (max-width:580px){
-  .pictured{
-    grid-template-columns:1fr;
-    gap:12px;
-  }
   .clippings{
     margin:0;
-    padding:22px 16px 26px;
+    padding:20px 15px 24px;
   }
-  .print-note{
-    display:block;
-  }
-  .print-note a{
-    display:inline-block;
-    margin-top:6px;
-  }
-  .dateline{
-    font-size:11px;
-    padding-right:48px;
+  .polaroid-grid{
+    grid-template-columns:minmax(0,1fr);
+    gap:18px;
   }
   .polaroid:nth-child(odd),.polaroid:nth-child(even){
     transform:none;
   }
+  .polaroid img{
+    max-height:66vh;
+  }
 }
 
-:root{--portrait:url("./assets/portrait.webp")}</style><main>
-<div class="note-wrap">
-  <svg class="cat-clip" viewBox="0 0 48 68" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 28V16l5.5 6.8a11 11 0 0 1 11 0L35 16v32a11 11 0 0 1-22 0V24"/><path d="M19 32v14a5 5 0 0 0 10 0V30" opacity=".88"/></svg>
-  <section class="note-sheet" aria-label="公开预览便签">
-    <div class="dateline">
-      <time>2026.12.11</time>
-      <span class="edition-pill"><span class="star">✦</span>托管测试 · 公开预览</span>
-    </div>
-    <h1>静态托管预览 · 2026-12-11</h1>
-    <div class="hand"><p>这是一份公开静态托管测试页，已移除私人内容，用于检验手机在不挂代理时的直连加载速度、独立字体缓存与原帖超链接跳转效果。</p><p>页面已将原单文件拆分为轻量 HTML 与独立图片、字体资源，首次加载后会缓存字体文件。</p></div>
-    <div class="sign-row no-memo">
-      
-      <div class="signature-block">
-        
-        <span class="stamp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="7.2" cy="8.2" rx="1.7" ry="2.2" transform="rotate(-14 7.2 8.2)"/><ellipse cx="11.2" cy="6.4" rx="1.6" ry="2.2"/><ellipse cx="15.3" cy="7.5" rx="1.7" ry="2.2" transform="rotate(14 15.3 7.5)"/><ellipse cx="18.1" cy="11.2" rx="1.5" ry="2" transform="rotate(24 18.1 11.2)"/><path d="M12.2 11.1c-3.1 0-5.4 2.4-5.4 5 0 1.8 1.3 3 3.1 3 .9 0 1.5-.3 2.3-.3s1.4.3 2.3.3c1.8 0 3.1-1.2 3.1-3 0-2.6-2.3-5-5.4-5z"/></svg><span>公开预览</span></span>
-      </div>
-    </div>
-  </section>
+@media (max-width:620px){
+  .pictured,
+  article.has-note:not(.pictured),
+  .brief-item.has-note{
+    grid-template-columns:minmax(0,1fr);
+    gap:12px;
+  }
+  article figure img{
+    max-height:62vh;
+  }
+  .dateline{
+    font-size:11.5px;
+    padding-right:44px;
+  }
+  .jump-nav{
+    gap:6px;
+    padding:8px 10px;
+  }
+  .jump-pill{
+    font-size:12.5px;
+    padding:4px 9px;
+  }
+}
+</style>
+</head>
+<body>
+<div class="hero-banner">
+  <button type="button" class="zoom-btn" style="height:100%" data-zoom-btn="1" aria-label="放大查看顶部插画">
+    <img src="./assets/hero.webp" alt="冬日西安红墙银杏庭院里拿着相机的猫耳少女插画">
+  </button>
 </div>
-<section class="clippings" aria-label="顺手夹给你的消息">
-  <div class="clippings-head"><div class="label">顺手夹给你的消息</div></div>
-  <p class="scope">说明：本页为公开静态托管测试版，已移除本地取材脚本信息与私人内容，仅保留公开图文剪报与原帖跳转链接。</p>
-  <section class="gallery"><h2>贴给你的几张图</h2><div class="polaroid-grid"><div class="polaroid"><figure><img loading="lazy" decoding="async" src="./assets/img_01.webp" alt="暗紫红光斑背景下，双黑角浅粉长发少女微仰着脸露出俏皮露齿笑，右眼呈白十字瞳孔、左眼泛红，身穿黑翻领深灰短袖衬衫配黑色蝴蝶结与银色小铃铛项圈"><figcaption>动漫咸鱼社 · 画师 Silver</figcaption></figure><div class="print-note"><p>P 站画师 Silver（ID:5594793）画的恶魔角少女，暗紫红底色衬得浅粉发丝和银铃铛很亮，微仰着头笑出一颗小虎牙，带点坏心眼的俏皮劲。</p><a href="https://www.bilibili.com/opus/1280236326838337574" target="_blank" rel="noopener noreferrer">看原动态 ↗</a></div></div><div class="polaroid"><figure><img loading="lazy" decoding="async" src="./assets/img_02.webp" alt="纯黑细碎金尘背景下，银白长发尖耳精灵少女背对镜头微低着头，双手抬过头顶轻搭交叉，修长肩背光影分明，颈后与腰际垂落着红色宝石细链"><figcaption>动漫咸鱼社 · 画师 doremy</figcaption></figure><div class="print-note"><p>P 站画师 doremy（ID:105940981）的背影人像，黑底细碎光尘把冷调银发和肩背高光衬得很干净，颈后一串红宝石细链刚好成了画面点睛。</p><a href="https://www.bilibili.com/opus/1280236082025201666" target="_blank" rel="noopener noreferrer">看原动态 ↗</a></div></div><div class="polaroid"><figure><img loading="lazy" decoding="async" src="./assets/img_03.webp" alt="暗紫夜色中，粉色高双马尾与暗红双角的恶魔少女歪头俯身微笑，左额别着黑色蝙蝠发卡、眼下印有粉色小爱心，身穿黑色蕾丝网纱短装与玫红蝴蝶结并抬手轻靠领口"><figcaption>动漫咸鱼社 · 画师 dd</figcaption></figure><div class="print-note"><p>P 站画师 dd（ID:45139812）绘制的粉发小恶魔，微俯视角配蝙蝠发卡、眼下小爱心和玫红丝带，神态带点勾人的笑意。</p><a href="https://www.bilibili.com/opus/1280235871599067143" target="_blank" rel="noopener noreferrer">看原动态 ↗</a></div></div><div class="polaroid"><figure><img loading="lazy" decoding="async" src="./assets/img_04.webp" alt="高饱和粗黑线动画画面，金长发紫袍的八云紫戴着白底红边荷叶睡帽、斜斜扬起狡黠笑容并伸出左手向前方指点，身后是紫红调霓虹光影与裂隙空间"><figcaption>幻想乡的新月 转自 あわい処 ·《操纵 2D 和 3D 境界的八云紫》</figcaption></figure><div class="print-note"><p>あわい処 新作《操纵 2D 和 3D 境界的八云紫》动画截图，粗黑线配高饱和色块，八云紫扬着坏笑伸手一指，看着特别有动感。</p><a href="https://www.bilibili.com/video/BV1iCCnz1EDq" target="_blank" rel="noopener noreferrer">看原动画 ↗</a></div></div></div></section>
-  <article class="lead pictured has-note"><figure><img loading="lazy" decoding="async" src="./assets/img_05.webp" alt="虚幻引擎 5.9 官方《功能亮点》视频封面，编辑器视口中显示荒漠科幻城市街道与 NOVA SPACE BURGERS 汉堡店前的两台跑车，左侧印有虚幻引擎白底圆标与「虚幻引擎 5.9 功能亮点」白字，下方可见编辑器工具栏与 Assistant 按钮"><figcaption>虚幻引擎官方 · UE 5.9 功能亮点视频封面</figcaption></figure><div class="storycopy"><small>虚幻引擎官方 · 今晨 01:57–02:19 · 另核实 Epic 官方 EULA 公告</small><h2>虚幻引擎 5.9 正式发布并大改 EULA：内置 Unreal MCP / Canvas、支持打包 Web，源码可公开分发且影视渲染免席位费</h2><p>今天凌晨两点多，虚幻引擎官方接连放出 UE 5.9 正式发布与新版 EULA 公告。编辑器方面，5.9 扩展了 Python 自动化脚本并新增动画、渲染与世界构建工具，原生内置 Unreal Assistant 与 Unreal MCP 方便直接接入外部 AI 代理，实验性推出人机协作生成资产的 Unreal Canvas，还重新加回了面向浏览器的 Web（WebGPU）打包目标。同步生效的新版《最终用户许可协议》大幅松绑：不仅允许向任何人公开分发虚幻源码及修改后的分支，席位许可的公司年营收门槛也提高到 1,000 万美元；只要纯做电影、短片、预告片或静帧渲染等线性内容，无论公司规模一律免席位费，且替已购席位人类用户干活的 AI 代理也不用另买席位（游戏首个 100 万美元后标准分成仍为 5%，符合条件的 Epic 全球发行版本仍为 3.5%）。</p><a href="https://www.bilibili.com/opus/1280279826288082966" target="_blank" rel="noopener noreferrer">看官方发布全文 ↗</a><aside class="mini-memo clip-memo" aria-label="顺手记"><span class="mini-memo-label">顺手记</span>自带 Unreal MCP 还能直接打包进浏览器，做渲染和调画面都免席位费了，以后想试手不用再折腾第三方桥接插件。</aside></div></article>
-  <section class="others"><article class="story pictured"><figure><img loading="lazy" decoding="async" src="./assets/img_06.webp" alt="《赛马娘 Pretty Derby》日服官推（@uma_musu）公告中文机翻截图，说明因 NHN Techorus 服务器遭受非法访问而决定迁往 AWS 加速复服，力争 12 月 23 日恢复，并宣布「寒星，点亮的不变量」剧情活动提前结束并发放全额奖励"><figcaption>yokidou 分享 ·《赛马娘》日服官推搬迁说明</figcaption></figure><div class="storycopy"><small>yokidou · 昨夜 23:59 · 另核实 4Gamer / ITmedia 报道</small><h2>Cygames 宣布停服五游全线放弃 NHN 迁往 AWS：《赛马娘》等力争圣诞前复服，仅《影之诗》安然无恙</h2><p>结合 yokidou 昨夜搬运的官方通告截图与 4Gamer、ITmedia 报道，自 12 月 7 日起因外包机房 NHN Techorus 遇袭而紧急停服的 Cygames 五款游戏，现已决定全线迁往 AWS（亚马逊云）以加快恢复服务，同时官方证实部分作品出现游戏利用数据外泄（姓名、住址、电话与邮箱等注册个人信息未受波及）。按目前公布的目标时间表，《碧蓝幻想》计划 12 月 21 日复服、《赛马娘》瞄准 12 月 23 日（当期剧情活动提前结束并全额补发积分与轮盘奖励）、《公主连结 Re:Dive》目标 12 月 24 日，另两款（《神击的巴哈姆特》《偶像大师灰姑娘星光舞台》）暂未定日；没用 NHN 服务器、照常开赛的《影之诗》也顺理成章被 yokidou 戏称成「本月 Cy 唯一一哥」。</p><a href="https://www.bilibili.com/opus/1280243800067801094" target="_blank" rel="noopener noreferrer">看动态与截图 ↗</a></div></article><article class="story"><div class="storycopy"><small>站外补充 · Anthropic 官方使用政策 / OpenAI 联合声明</small><h2>Anthropic 正式划定密码学红线：Claude 禁止用于研究破解主流加密算法，认证安全团队亦无豁免</h2><p>继 12 月 5 日 OpenAI 与 Anthropic 发联合声明收紧前沿模型密码学研究披露后，Anthropic 已于 12 月 8 日更新生效的《Usage Policy》通用条款中新增「Do Not Develop Cryptographic Attacks」禁令：所有用户一律不得借 Claude 开发或改进破解现实主流加密（含传统与后量子方案）的方法，也不得研发求解其底层安全数学难题的新技术。实时护栏现已部署在 Claude Opus 5.5、Fable 5.2 与 Mythos 5.2 上，连官方认证的 Cyber Verification Program 研究团队也不例外；常规学习科普、调用现成加密库与设计新加密协议则照常放行，Claude Code 遇误拦可通过 `/feedback` 上报。另核实昨晚风声中的 GPT-6.3 Astra 与 DeepSeek 科创板上市截至今晨均未见官方发布或正式回应。</p><a href="https://www.anthropic.com/legal/aup" target="_blank" rel="noopener noreferrer">看官方政策原文 ↗</a></div></article><article class="story has-note"><div class="storycopy"><small>站外补充 · The Game Awards 2026 · 今早 08:30 启幕</small><h2>TGA 2026 今早 08:30 开幕：《影之刃零》斩获五项提名冲刺年度游戏，与《GTA VI》等六作同台竞逐</h2><p>一年一度的 The Game Awards（TGA 2026）将于北京时间今天上午 08:30 开启展前秀、09:00 正式颁奖。今年年度最佳游戏六强名单为《影之刃零（Phantom Blade Zero）》《GTA VI》《控制：共振》《生化危机：安魂曲》《007 First Light》与《塞尔达传说：时之笛》；其中《GTA VI》以 9 项提名领跑全场，《控制：共振》与《生化危机：安魂曲》各获 6 项，《影之刃零》也拿下 5 项提名。据外媒整理，颁奖礼现场还将带来《巫师 4》《生化危机：维罗妮卡》等新播片。B 站这边雪绘Yukie 昨晚挂出今早 08:00 直播预约，凌晨四点半又特意发动态立下 flag，说要是起不来就罚自己看十集《马丽管家》。</p><a href="https://www.gamespot.com/articles/the-game-awards-2026-how-to-watch-start-times-and-what-to-expect" target="_blank" rel="noopener noreferrer">看提名与日程 ↗</a></div><aside class="mini-memo clip-memo" aria-label="补充备注"><span class="mini-memo-label">补充备注</span>《影之刃零》进了年度六强还拿了五项提名，虽然撞上《GTA VI》不太好打，上午忙完记得瞄一眼它拿没拿动作奖。</aside></article><article class="story pictured"><figure><img loading="lazy" decoding="async" src="./assets/img_07.webp" alt="《影之诗：超凡世界》12 月 9 日 WGP 练习赛对阵海报（yokidou 分享），左侧为「中速梦 · 骇鳞 WGP2026 DAY2」红发恶魔角鼓手少女，右侧为「大美土法 · 樗 使用 beita 构筑」触手巨口异兽，顶部标有 DEICIDE IN NACREHEIM 标题"><figcaption>yokidou 分享 · 骇鳞 BO10 对阵海报</figcaption></figure><div class="storycopy"><small>yokidou / 一只小飘飘 · 昨晚 19:58–22:21 · 明早 09:30 总决赛</small><h2>备战周六 WGP 2026 冠军淘汰赛：骇鳞首日全胜后连夜加练 BO10，证据土与中速梦依旧打成五五开</h2><p>昨晚《影之诗：超凡世界》WGP 2026 首日战罢，一只小飘飘也在动态里转发感叹「又是一年八强占两席 SNC 国手」。在瑞士轮打出 6-0 唯一全胜锁定八强的骇鳞昨晚并没有立刻歇着，接近九点又拉上 yokidou 紧急加练了一轮 BO10 备战明天（12 月 12 日）09:30 的八强单败淘汰赛（首轮正好对上 Beita）。据 yokidou 晚十点二十收工汇报，这场临时加赛里证据土和中速梦照旧打成五五开，折腾完十几个小时才总算各自收工休息。</p><a href="https://www.bilibili.com/opus/1280218434039185472" target="_blank" rel="noopener noreferrer">看加练动态 ↗</a></div></article></section>
-  <section class="briefs"><h2>还有这几件</h2><p><b>方舟实测、雷索纳斯兑换码与碧蓝热修 · -碱式碳酸咸鱼- / 雷索纳斯 / 碧蓝航线</b>　-碱式碳酸咸鱼- 昨晚测试了《哪些干员能战胜无限召唤的萨卡兹巫师？》；《雷索纳斯》放出联动角色梅贝尔 PV（内附兑换码 VDBEKRRD），随后在 20:54 紧急热修了梅贝尔导致游戏卡死与爱丽丝皮肤显示异常的问题；《碧蓝航线》也在 22:30 热修 10 项异常并补回「人气投票·心意回礼」与「可怖·META」活动入口；另提醒今晚 19:00 碧蓝冬日直播和《鸣潮》4.0 前瞻撞在同一个时间点。　<a href="https://www.bilibili.com/video/BV1zjCJzLEhm" target="_blank" rel="noopener noreferrer">方舟巫师塔实测 ↗</a>　<a href="https://www.bilibili.com/video/BV1sPCJzWEUJ" target="_blank" rel="noopener noreferrer">梅贝尔PV与兑换码 ↗</a>　<a href="https://www.bilibili.com/opus/1280196168922431510" target="_blank" rel="noopener noreferrer">雷索纳斯热修公告 ↗</a>　<a href="https://www.bilibili.com/opus/1280222638792245289" target="_blank" rel="noopener noreferrer">碧蓝22点半热修 ↗</a></p><p><b>东方睡前图、极光配乐与假发春日影 · 幻想乡的新月 / MIA秘境旋律 / litterzy</b>　幻想乡的新月零点搬运《操纵 2D 和 3D 境界的八云紫》之余，还顺手发了一组晚安沙雕图；MIA秘境旋律 昨晚八点上线近一小时凯尔特幻想配乐《Cant.02 极光之门》正片，适合今天干活或摸鱼当背景音；litterzy 前晚刚用 825 块的洗衣机奏完《春日影》，今晨零点半又用 82 块 5 的洛天依假发再整了一回活，凌晨一点还补了张「天冷加个外套」随拍。　<a href="https://www.bilibili.com/opus/1280258965634023425" target="_blank" rel="noopener noreferrer">新月晚安沙雕图 ↗</a>　<a href="https://www.bilibili.com/video/BV1VACEzKEXm" target="_blank" rel="noopener noreferrer">极光之门1小时配乐 ↗</a>　<a href="https://www.bilibili.com/video/BV1i1Cnz5EWv" target="_blank" rel="noopener noreferrer">假发演奏春日影 ↗</a>　<a href="https://www.bilibili.com/opus/1280259523953557545" target="_blank" rel="noopener noreferrer">litterzy凌晨加外套 ↗</a></p><p><b>动画锐评、中世纪求荐与 V 圈近况 · 英梨梨的男友 / 宅叔马克斯 / 七濑Unia / HiiroVTuber</b>　英梨梨的男友昨晚连看《魔法使之夜》剧场版与《乐园追放 2》，吐槽魔夜前四十分钟站桩对话看到犯困、乐园追放 2 剧情单薄但每十分钟一场打戏演出很痛快；宅叔马克斯在某中世纪测试版游戏里肝出一支重装步兵团，发动态向大伙求一款完整版第三人称中世纪领主游戏（能挖矿、锻造、种田、建造）；七濑Unia 今早飞回家准备练瓦打师徒杯 S4，而 HiiroVTuber、花园Serena 与夢乃栞昨晚分别因感冒咳嗽、紧张性头痛和肚子痛各自休整。　<a href="https://www.bilibili.com/opus/1280235394806317065" target="_blank" rel="noopener noreferrer">乐园追放2与魔夜锐评 ↗</a>　<a href="https://www.bilibili.com/opus/1280229338961149954" target="_blank" rel="noopener noreferrer">宅叔求中世纪领主游戏 ↗</a>　<a href="https://www.bilibili.com/opus/1280185006307672085" target="_blank" rel="noopener noreferrer">七濑准备打师徒杯 ↗</a>　<a href="https://www.bilibili.com/opus/1280194687150325764" target="_blank" rel="noopener noreferrer">Hiiro感冒休整动态 ↗</a></p><p><b>站外补充 · AI 算力基建与商用动态 · Reuters / TechCrunch</b>　路透社报道，英伟达参投的算力云厂商 Nscale 因融资受阻，暂时停工了原定为 Anthropic 供算力的西弗吉尼亚 Monarch 园区（规划投 690 亿美元），叠加通胀担忧拖累美股科技与 AI 板块隔夜普跌近 3%；同日 TechCrunch 报道 Meta 为旗下代理 Muse 新增 Adobe、HubSpot 等商业工具集成，并开始在 Meta One 订阅里测试团队商用额度和专用工作区。　<a href="https://www.reuters.com/business/nscale-temporarily-pause-work-west-virginia-ai-campus-over-financing-delays-2026-12-10/" target="_blank" rel="noopener noreferrer">Reuters停工报道 ↗</a>　<a href="https://techcrunch.com/2026/12/10/muse-now-integrates-with-adobe-hubspot-and-more-business-platforms/" target="_blank" rel="noopener noreferrer">TechCrunch报道Muse ↗</a></p></section>
-</section>
-</main></html>
+<main>
+  <div class="note-wrap">
+    <svg class="cat-clip" viewBox="0 0 48 68" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 28V16l5.5 6.8a11 11 0 0 1 11 0L35 16v32a11 11 0 0 1-22 0V24"/><path d="M19 32v14a5 5 0 0 0 10 0V30" opacity=".88"/></svg>
+    <section class="note-sheet" aria-label="绫语外拍签">
+      <div class="dateline">
+        <time>2026.12.11</time>
+        <span class="edition-pill"><span class="star">✦</span>绫语外拍签 · 西安 Cosplay 试刊</span>
+        <button type="button" class="archive-btn" id="openArchiveBtn">往期合集 (1)</button>
+      </div>
+      <h1>西安冬日外拍与 Cosplay 摄影参考</h1>
+      <div class="hand"><p>这是第一版面向小圈子的 Cosplay 外拍参考试刊。十二月中旬的西安下午阳光斜得早，树影拉长后在红墙、水杉林和废弃工业区拍逆光都很有戏。</p><p>本期从本周小红书和抖音里挑了 5 组好上手的动作参考、3 处西安同城外景机位、2 套能直接照搬的布光图解，另外新加了大师光影赏析和几条前期调色思路，出门前按顶部的快捷标签翻着看就行。</p></div>
+      <div class="sign-row">
+        <aside class="mini-memo" aria-label="绫插一嘴"><span class="mini-memo-label">绫插一嘴</span>冬天两点半到四点半太阳斜射最出片，外景尽量两点前到场找好角度；页面里所有图片点一下都能放大看清细节，右下角点链接可以直接跳回原帖。</aside>
+        <div class="signature-block">
+          <span class="stamp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="7.2" cy="8.2" rx="1.7" ry="2.2" transform="rotate(-14 7.2 8.2)"/><ellipse cx="11.2" cy="6.4" rx="1.6" ry="2.2"/><ellipse cx="15.3" cy="7.5" rx="1.7" ry="2.2" transform="rotate(14 15.3 7.5)"/><ellipse cx="18.1" cy="11.2" rx="1.5" ry="2" transform="rotate(24 18.1 11.2)"/><path d="M12.2 11.1c-3.1 0-5.4 2.4-5.4 5 0 1.8 1.3 3 3.1 3 .9 0 1.5-.3 2.3-.3s1.4.3 2.3.3c1.8 0 3.1-1.2 3.1-3 0-2.6-2.3-5-5.4-5z"/></svg><span>绫整理</span></span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="clippings" aria-label="外拍剪报">
+    <div class="clippings-head">
+      <div class="label">本周外拍剪报与动作库</div>
+    </div>
+    <p class="scope">取材范围：小红书与抖音公开实拍参考（2026-12-11 试刊抓取）。涵盖西安同城外景、Cos 动作摆拍、多灯位布光图解、摄影大师光影赏析与后期调色思路。</p>
+    <nav class="jump-nav" aria-label="栏目快速跳转">
+      <a class="jump-pill" href="#sec-poses">动作姿势</a>
+      <a class="jump-pill" href="#sec-locations">西安外景</a>
+      <a class="jump-pill" href="#sec-lighting">构图布光</a>
+      <a class="jump-pill" href="#sec-masters">大师赏析</a>
+      <a class="jump-pill" href="#sec-color">调色后期</a>
+    </nav>
+
+    <section id="sec-poses" class="gallery sec-block"><h2 class="sec-title">拍照动作与姿势参考 <span class="sec-sub">点图可放大</span></h2><div class="polaroid-grid">
+        <div class="polaroid">
+          <figure>
+            <button type="button" class="zoom-btn" data-zoom-btn="1" aria-label="放大查看：黄黑古风服装角色在白墙黑瓦庭院里的九宫格动作示例图">
+              <img src="./assets/item_06.webp" alt="黄黑古风服装角色在白墙黑瓦庭院里的九宫格动作示例图" loading="lazy" decoding="async">
+            </button>
+            <figcaption>抖音 · 泡泡oO</figcaption>
+          </figure>
+          <div class="print-note">
+            <div class="cos-tags"><span class="cos-tag">古风 / 庭院</span><span class="cos-tag">九宫格模板</span></div>
+            <p>带动作批注的九宫格摆姿：席地托颌、交臂蹲坐、跪姿展掌、盘坐托腮到倚柱抬臂都有示例，坐姿把小腿斜向前伸更显比例。</p>
+            <a href="https://www.douyin.com/note/7698235529766320634" target="_blank" rel="noopener noreferrer">看原帖 ↗</a>
+          </div>
+        </div>
+        <div class="polaroid">
+          <figure>
+            <button type="button" class="zoom-btn" data-zoom-btn="1" aria-label="放大查看：女仆装角色在纯白影棚里的九宫格甜美动作参考">
+              <img src="./assets/item_07.webp" alt="女仆装角色在纯白影棚里的九宫格甜美动作参考" loading="lazy" decoding="async">
+            </button>
+            <figcaption>小红书 · sakana</figcaption>
+          </figure>
+          <div class="print-note">
+            <div class="cos-tags"><span class="cos-tag">白棚 / 甜美</span><span class="cos-tag">全身到半身</span></div>
+            <p>同一套萌系服在白棚里连拍九组动作：肘部抬起拉开肩颈空隙、拎裙角微斜身、双手合抱和轻跃定格，照着顺序拍不容易卡壳。</p>
+            <a href="https://www.xiaohongshu.com/explore/6acb66990000000018006911?xsec_token=ABONSuRvUcgnGKtfZgaYggT-JVk2gVjmOERpPsVyQLgIk=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">看原帖 ↗</a>
+          </div>
+        </div>
+        <div class="polaroid">
+          <figure>
+            <button type="button" class="zoom-btn" data-zoom-btn="1" aria-label="放大查看：红发制服角色在日光斜射的站台廊桥里的三格电影感机位">
+              <img src="./assets/item_08.webp" alt="红发制服角色在日光斜射的站台廊桥里的三格电影感机位" loading="lazy" decoding="async">
+            </button>
+            <figcaption>小红书 · 按时吃饭不熬夜</figcaption>
+          </figure>
+          <div class="print-note">
+            <div class="cos-tags"><span class="cos-tag">现代 / 街拍感</span><span class="cos-tag">廊桥站台</span></div>
+            <p>天桥与站台通道三连构图：斜靠栏杆让视线沿扶手延伸、逆光回头带出长发轮廓光，再补一张靠柱单脚屈膝全身拉长腿线。</p>
+            <a href="https://www.xiaohongshu.com/explore/6a9cf47a0000000012002544?xsec_token=ABxWF_rKXw-SV9lxFlBMwYvSGBYmntIzgNSVM4yrfgLl4=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">看原帖 ↗</a>
+          </div>
+        </div>
+        <div class="polaroid">
+          <figure>
+            <button type="button" class="zoom-btn" data-zoom-btn="1" aria-label="放大查看：银发黑披风角色手持红色光影道具的暗调半身特写">
+              <img src="./assets/item_09.webp" alt="银发黑披风角色手持红色光影道具的暗调半身特写" loading="lazy" decoding="async">
+            </button>
+            <figcaption>小红书 · 晴雨表</figcaption>
+          </figure>
+          <div class="print-note">
+            <div class="cos-tags"><span class="cos-tag">暗调 / 道具光</span><span class="cos-tag">半身氛围</span></div>
+            <p>暗调披风与白发角色参考：在胸前加一团暖红微光同时照亮掌心和下颌，头顶后侧加一盏硬轮廓光把发丝与漆皮披风切出来。</p>
+            <a href="https://www.xiaohongshu.com/explore/6b0954a3000000001802a85d?xsec_token=ABprrmHv6_pwDb1XnWH64x-6WL1-uCESWge9-1zjMUs40=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">看原帖 ↗</a>
+          </div>
+        </div>
+        <div class="polaroid">
+          <figure>
+            <button type="button" class="zoom-btn" data-zoom-btn="1" aria-label="放大查看：粉发恶魔耳角色手持红酒杯与苹果的九宫格动作图">
+              <img src="./assets/item_10.webp" alt="粉发恶魔耳角色手持红酒杯与苹果的九宫格动作图" loading="lazy" decoding="async">
+            </button>
+            <figcaption>小红书 · 枭苒ovo</figcaption>
+          </figure>
+          <div class="print-note">
+            <div class="cos-tags"><span class="cos-tag">暗黑 / 哥特</span><span class="cos-tag">手持道具</span></div>
+            <p>红黑撞色摄影棚的九宫格姿势：坐高脚凳斜伸小腿、高举酒杯或玫瑰花、或者把道具贴近镜头制造前虚后实的压迫感。</p>
+            <a href="https://www.xiaohongshu.com/explore/6aaed5040000000029016d61?xsec_token=ABU3rKaHEmDP3bAmzMTS7sNliE9Zwbwiaj_8PFrzOhcgc=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">看原帖 ↗</a>
+          </div>
+        </div></div></section>
+
+    <section id="sec-locations" class="sec-block">
+      <h2 class="sec-title" style="margin-top:22px">西安 Cos 外景机位 <span class="sec-sub">踩点与出片参考</span></h2>
+      <article class="lead pictured has-note"><figure><button type="button" class="zoom-btn" data-zoom-btn="1" aria-label="放大查看：兴庆宫 × 汉长安城遗址 × 浐灞湿地外景路线"><img src="./assets/item_01.webp" alt="兴庆宫 × 汉长安城遗址 × 浐灞湿地外景路线" loading="lazy" decoding="async"></button><figcaption>实拍合集 · 砚书的信（西安外景）</figcaption></figure>
+      <div class="storycopy">
+        <small>小红书 · 砚书的信 · 西安市区串联</small>
+        <h2>兴庆宫 × 汉长安城遗址 × 浐灞湿地外景路线</h2>
+        <div class="cos-tags"><span class="cos-tag">欧风 / 西幻</span><span class="cos-tag">林间奇幻</span><span class="cos-tag">夜景氛围</span></div>
+        <p>一篇收齐了西安几大常拍公园的具体点位：兴庆宫的五龙坛与花萼相辉楼右侧水杉林、汉长安城遗址公园的椒房殿与 43 号遗址、浐灞湿地公园果园及雪景，还有世博园意大利台地园，同时附了秦二世遗址公园银杏与漕渠驿芦苇的点位参考。</p>
+        <a href="https://www.xiaohongshu.com/explore/6a9d0d4a000000002b01f32a?xsec_token=ABQDv2PM0cdccJrB0W0mk23uT2MKEJFDeNF-V_cNYZfHk=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">看原帖 ↗</a>
+        <aside class="mini-memo clip-memo" aria-label="绫插一嘴"><span class="mini-memo-label">绫插一嘴</span>水杉林和草坪区域用中长焦压缩树干纵深感效果很好；傍晚留到天微黑，地上放一盏暖色马灯或小棒灯就能顺手多拍一组夜戏。</aside>
+      </div></article>
+      <article class="story pictured has-note"><figure><button type="button" class="zoom-btn" data-zoom-btn="1" aria-label="放大查看：西安铁路机车公园｜灰砖老厂房与铁轨废墟"><img src="./assets/item_02.webp" alt="西安铁路机车公园｜灰砖老厂房与铁轨废墟" loading="lazy" decoding="async"></button><figcaption>实地踩点 · momo</figcaption></figure>
+      <div class="storycopy">
+        <small>小红书 · momo · 半坡地铁站 B 口</small>
+        <h2>西安铁路机车公园｜灰砖老厂房与铁轨废墟</h2>
+        <div class="cos-tags"><span class="cos-tag">工业废土</span><span class="cos-tag">冷调机能</span><span class="cos-tag">末世题材</span></div>
+        <p>大面积灰砖墙面、斑驳水泥立柱和架空钢架管道，非常贴合废土、机械、谍战或高冷系角色。交通省心，地铁坐到半坡站 B 口（西南口）出来步行约 140 米即到。</p>
+        <a href="https://www.xiaohongshu.com/explore/6825a2da000000002202f63c?xsec_token=ABs3-MFWb_4Jc_Y0Ws6riI64poustTeXgGhyRyF7DKFjE=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">看原帖 ↗</a>
+        <aside class="mini-memo clip-memo" aria-label="安全提醒"><span class="mini-memo-label">安全提醒</span>原帖提醒那边部分铁轨仍有火车在运行，靠近轨道取景时务必留人留意前后车况，不要为了抢机位停在轨道中间。</aside>
+      </div></article><article class="story pictured has-note"><figure><button type="button" class="zoom-btn" data-zoom-btn="1" aria-label="放大查看：陕不列颠公园｜开阔草坪与独立长椅机位"><img src="./assets/item_03.webp" alt="陕不列颠公园｜开阔草坪与独立长椅机位" loading="lazy" decoding="async"></button><figcaption>实拍与地图标点 · Rain．</figcaption></figure>
+      <div class="storycopy">
+        <small>抖音 · Rain． · 汉长安城西北</small>
+        <h2>陕不列颠公园｜开阔草坪与独立长椅机位</h2>
+        <div class="cos-tags"><span class="cos-tag">英伦 / 阴天</span><span class="cos-tag">日常剧情</span><span class="cos-tag">背影构图</span></div>
+        <p>地图直接搜「陕不列颠公园」，紧邻汉长安城遗址公园粉黛花海和未央宫椒房殿遗址。整片草坪中间有一张孤立的木长椅与碎石小径，阴天或薄雾天拍制服与英伦角色自带清冷孤寂气氛。</p>
+        <a href="https://www.douyin.com/note/7700823314713273274" target="_blank" rel="noopener noreferrer">看原帖 ↗</a>
+        <aside class="mini-memo clip-memo" aria-label="入园提示"><span class="mini-memo-label">入园提示</span>想把粉黛/草坪和长椅连在一起拍的话，从北门进去离机位最近，开阔草坪和长椅主要集中在公园中段。</aside>
+      </div></article>
+    </section>
+
+    <section id="sec-lighting" class="sec-block">
+      <h2 class="sec-title" style="margin-top:22px">构图与布光拆解 <span class="sec-sub">外景与暗调实战</span></h2>
+      <article class="story pictured has-note"><figure><button type="button" class="zoom-btn" data-zoom-btn="1" aria-label="放大查看：古风室内五灯位实拍｜窗光感与面部均匀兼顾"><img src="./assets/item_04.webp" alt="古风室内五灯位实拍｜窗光感与面部均匀兼顾" loading="lazy" decoding="async"></button><figcaption>成片与灯位图 · 超级飞行员丸子</figcaption></figure>
+      <div class="storycopy">
+        <small>小红书 · 超级飞行员丸子 · 室内多灯图解</small>
+        <h2>古风室内五灯位实拍｜窗光感与面部均匀兼顾</h2>
+        <div class="cos-tags"><span class="cos-tag">古风 / 棚拍</span><span class="cos-tag">五灯图解</span><span class="cos-tag">暖调斜光</span></div>
+        <p>图上把五盏灯的位置和作用标得很直白：高处 150W 配菲涅尔打主轮廓与头光、200xs 加 90 柔光箱从侧前方打平人脸阴影、地面 4300K 条灯补亮前景与腿部免得发黑，再用 150W 成像灯往背景墙打窗影与暖色环境光。</p>
+        <a href="https://www.xiaohongshu.com/explore/68d11b4f000000001301a952?xsec_token=ABLqCbOv0bUZQQpSyJdn8T0WvHfWcCT1HQXHEL7r7wI5I=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">看原帖 ↗</a>
+        <aside class="mini-memo clip-memo" aria-label="轻装减配法"><span class="mini-memo-label">轻装减配法</span>人手或灯具不够时抓最关键的两盏就行：侧逆一盏硬光负责拉窗影和轮廓，正面侧 45° 补一盏柔光箱保住肤色和眼神光。</aside>
+      </div></article><article class="story pictured has-note"><figure><button type="button" class="zoom-btn" data-zoom-btn="1" aria-label="放大查看：夜阶梯暗调双灯位｜24mm 广角单人也能布"><img src="./assets/item_05.webp" alt="夜阶梯暗调双灯位｜24mm 广角单人也能布" loading="lazy" decoding="async"></button><figcaption>参数与灯位图 · 跟耿鬼学拍照</figcaption></figure>
+      <div class="storycopy">
+        <small>小红书 · 跟耿鬼学拍照 · 24mm 夜拍</small>
+        <h2>夜阶梯暗调双灯位｜24mm 广角单人也能布</h2>
+        <div class="cos-tags"><span class="cos-tag">暗调夜景</span><span class="cos-tag">24mm 广角</span><span class="cos-tag">双灯外景</span></div>
+        <p>样片参数为 24mm、F2.8、1/125s、ISO125。把主光（AD200）架在台阶上方高处顺着扶手往下斜打，机位旁边再放一盏小体积 CX100 常亮辅光近距离补出面部和腿部细节，整条楼梯的明暗节奏立刻清楚。</p>
+        <a href="https://www.xiaohongshu.com/explore/6aaabc9d000000000d0271f5?xsec_token=ABDz26L_G_rzFMxb1RTK69DGVTt4ySOsomYf46fRfrBdM=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">看原帖 ↗</a>
+        <aside class="mini-memo clip-memo" aria-label="绫插一嘴"><span class="mini-memo-label">绫插一嘴</span>晚上在户外台阶拍暗调特别容易被路灯干扰，把相机快门或光圈收暗半档，只让主光扫亮角色身边一两级台阶，废背景自然就隐掉了。</aside>
+      </div></article>
+    </section>
+
+    <section id="sec-masters" class="master-section sec-block"><h2 class="sec-title">大师摄影作品赏析 <span class="sec-sub">提升审美与用光直觉</span></h2><div class="master-grid">
+        <div class="master-card">
+          <div class="master-head">
+            <h3 class="master-nameplate">Koichi｜前景花枝散景与脸部碎光斑</h3>
+            <span class="master-style">日系自然光 · 电影感</span>
+          </div>
+          <figure class="master-frame"><button type="button" class="zoom-btn" data-zoom-btn="1" aria-label="放大查看：Koichi｜前景花枝散景与脸部碎光斑"><img src="./assets/item_11.webp" alt="Koichi｜前景花枝散景与脸部碎光斑" loading="lazy" decoding="async"></button><figcaption>作品整理 · 美学观察室（认识100位摄影师 4/100）</figcaption></figure>
+          <div class="master-points">
+            <p><span class="master-point-label">画面看点</span>把大朵白花凑到镜头边缘虚化成柔和前景，只让穿叶而过的几缕碎日光精准打在脸颊与单只眼睛里，眼神光和暗部肤色反差控制得极有呼吸感。</p>
+            <p><span class="master-point-label">Cos 借鉴</span>外景拍日系校园或和风角色时，别总追求画面一尘不染。随手拉一枝浅色花叶贴近镜头前做前景虚化，让自然斑驳光映在一侧眼角和鼻梁上，成片质感和普通糖水片马上不同。</p>
+          </div>
+          <a href="https://www.xiaohongshu.com/explore/6a19361e000000003701d151?xsec_token=ABxhEqLlBQotgyflbeQdakGED1ygdtWjAS0AHpYglOqlk=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">看原帖赏析 ↗</a>
+        </div>
+        <div class="master-card">
+          <div class="master-head">
+            <h3 class="master-nameplate">Thomas Alber｜单束斜射窗光的雕塑明暗</h3>
+            <span class="master-style">极简硬光 · 情绪肖像</span>
+          </div>
+          <figure class="master-frame"><button type="button" class="zoom-btn" data-zoom-btn="1" aria-label="放大查看：Thomas Alber｜单束斜射窗光的雕塑明暗"><img src="./assets/item_12.webp" alt="Thomas Alber｜单束斜射窗光的雕塑明暗" loading="lazy" decoding="async"></button><figcaption>作品整理 · 审美提升（DAY98）</figcaption></figure>
+          <div class="master-points">
+            <p><span class="master-point-label">画面看点</span>没有任何复杂道具，只靠一束斜切过窗边的硬阳光勾出手背、衬衫褶皱和侧脸线条，后墙只留半块斜光斑，其余角落全部压进浓重阴影。</p>
+            <p><span class="master-point-label">Cos 借鉴</span>在室内影棚或民宿拍正剧、悬疑或高反差情绪向角色时，不妨关掉房间吸顶灯，只留一侧斜射强光，让模特抬手轻托下颌顺着光束微仰头，极简布景反而最显高级。</p>
+          </div>
+          <a href="https://www.xiaohongshu.com/explore/682adc580000000021004407?xsec_token=ABpr1L3HlddwYnoi4dHGVERrlQ6C9HLxD76_iIqmRynJY=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">看原帖赏析 ↗</a>
+        </div></div></section>
+    <section id="sec-color" class="briefs sec-block"><h2 class="sec-title">调色后期与轻量干货</h2><p><b>蓝青冷调夜景出片思路（附参数）</b>：小红书「阡夜陌（后期版）」分享的夜景前后对照（3429 赞）：收干净背景霓虹杂色、统一压进蓝青冷夜色里，同时把人物皮肤单独提亮保留通透白皙感（原帖含详细参数）。 <a href="https://www.xiaohongshu.com/explore/69354b7d000000000d03803a?xsec_token=ABdhqYaZl2NmH0M-GLl3MpP7aK03Bu4DP8qcszAVBR_ko=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">看原帖 ↗</a></p><p><b>CG 感清透肤色与暗部冷调对照</b>：小红书「童话型夜子」整理的对比示例（1970 赞）：把原片偏黄闷的肤色拉回清亮匀净，保留暗部冷调细节和红润气色，很适合甜美系或二次元CG质感正片。 <a href="https://www.xiaohongshu.com/explore/676bca45000000001300afbb?xsec_token=ABGO_u6iXNCeUyTHknUsvSilRvHy9TaZqGP7PAx3HMSdc=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">看原帖 ↗</a></p><p><b>杂乱场照银灰低饱和救场法</b>：小红书「一块Iridium」分享（695 赞）：外景或漫展背景路人太花时，把环境杂色饱和度统一降进银灰调，只留角色主服装色与肤色，杂乱场照也能立刻清爽。 <a href="https://www.xiaohongshu.com/explore/6aeda8a3000000002b024bf4?xsec_token=ABCjT4obtztlDhv47xHOA4_Y34NOBiGFcn16r6tyF5ro0=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">看原帖 ↗</a></p><p><b>青灰低饱和科幻室内调色参考</b>：小红书「小卷卷卷卷鱼」的灰调对比（107 赞）：附带 1/100、F4.0、ISO1600 实拍原图与调色成品对比，适合赛博、机械和冷光影棚题材。 <a href="https://www.xiaohongshu.com/explore/6a94456e000000000a00ae46?xsec_token=ABm7M3KNUVtZILaYHBngx6dy_q9rveuv8N-a4V6a5PMAs=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">看原帖 ↗</a></p><div class="brief-item has-note"><p><b>摆姿容易僵硬的新手自查细节</b>：抖音「霜溪冷」总结（13906 赞）：拍照前两分钟快速顺一遍下巴微收、双肩前后错开、手指自然微曲这几个小调整，能直接少拍很多站桩废片。 <a href="https://www.douyin.com/video/7670534831579352694" target="_blank" rel="noopener noreferrer">看原帖 ↗</a></p><aside class="mini-memo clip-memo" aria-label="随身口诀"><span class="mini-memo-label">随身口诀</span>想不到新动作时记住六个字：错肩、侧身、手有物。哪怕拿个包带或扯一下衣角都比干站自然得多。</aside></div></section>
+
+    <footer class="sheet-footer">
+      <span>点击图片可全屏放大 · 点左下角往期可切历史整理</span>
+      <span>西安 · 2026-12-11</span>
+    </footer>
+  </section>
+</main>
+
+<dialog class="lightbox-dialog" id="lightbox" aria-label="大图预览">
+  <div class="lightbox-wrap">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="关闭">×</button>
+    <img class="lightbox-img" id="lightboxImg" alt="">
+  </div>
+</dialog>
+
+<dialog class="archive-dialog" id="archiveModal" aria-label="往期合集">
+  <div class="modal-card">
+    <button type="button" class="modal-close" id="archiveClose" aria-label="关闭">×</button>
+    <h3>绫语外拍签 · 往期合集</h3>
+    <ul class="archive-list" id="archiveList">
+      <li><a class="archive-link" href="./"><b>2026-12-11</b> · 绫语外拍签 · 西安试刊<br><span class="archive-title">西安冬日外拍与 Cosplay 摄影参考（动作 / 机位 / 布光 / 大师 / 调色）</span></a></li>
+    </ul>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightboxImg');
+  const lbClose = document.getElementById('lightboxClose');
+  let lastTrigger = null;
+
+  function closeLightbox() {
+    if (lb?.open) lb.close();
+    lbImg?.removeAttribute('src');
+    lbImg?.setAttribute('alt', '');
+    lastTrigger?.focus?.();
+    lastTrigger = null;
+  }
+
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('button[data-zoom-btn="1"]');
+    if (btn) {
+      const img = btn.querySelector('img');
+      if (!img) return;
+      lastTrigger = btn;
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt || '';
+      lb.showModal();
+      lbClose?.focus();
+      return;
+    }
+    if (e.target === lb || e.target === lbClose) {
+      closeLightbox();
+    }
+  });
+  lb?.addEventListener('cancel', () => {
+    lbImg?.removeAttribute('src');
+    lastTrigger?.focus?.();
+    lastTrigger = null;
+  });
+
+  const modal = document.getElementById('archiveModal');
+  const openBtn = document.getElementById('openArchiveBtn');
+  const closeBtn = document.getElementById('archiveClose');
+  openBtn?.addEventListener('click', async () => {
+    try {
+      const r = await fetch('./archive.json');
+      if (r.ok) {
+        const items = await r.json();
+        const ul = document.getElementById('archiveList');
+        if (Array.isArray(items) && items.length && ul) {
+          ul.textContent = '';
+          for (const it of items) {
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.className = 'archive-link';
+            const rawHref = String(it.url || './');
+            a.href = (rawHref.startsWith('./') || rawHref.startsWith('/') || /^https?:\/\//i.test(rawHref)) && !rawHref.includes('..') ? rawHref : './';
+            const b = document.createElement('b');
+            b.textContent = String(it.date || '');
+            a.appendChild(b);
+            a.appendChild(document.createTextNode(' · ' + String(it.edition || '')));
+            a.appendChild(document.createElement('br'));
+            const sp = document.createElement('span');
+            sp.className = 'archive-title';
+            sp.textContent = String(it.title || '');
+            a.appendChild(sp);
+            li.appendChild(a);
+            ul.appendChild(li);
+          }
+        }
+      }
+    } catch {}
+    modal?.showModal();
+    closeBtn?.focus();
+  });
+  modal?.addEventListener('click', e => {
+    if (e.target === modal || e.target === closeBtn) modal.close();
+  });
+  modal?.addEventListener('close', () => openBtn?.focus?.());
+})();
+</script>
+</body>
+</html>
