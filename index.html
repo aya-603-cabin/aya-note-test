@@ -1,0 +1,696 @@
+<!doctype html><html lang="zh-CN" data-period="morning"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>静态托管预览 · 2026-12-11</title><style>@font-face{font-family:"AyaHand";src:url("./assets/aya-hand.woff2") format("woff2");font-weight:400;font-display:swap}
+
+:root{
+  color-scheme:light;
+  --ink:#363142;
+  --muted:#69637a;
+  --accent:#736ec7;
+  --accent-soft:rgba(130,118,196,.13);
+  --accent-pink:#c86c93;
+  --accent-gold:#b68e50;
+  --link:#924570;
+  --paper-bg:#fff8e4;
+  --clip-bg:#eceaf6;
+  --clip-card:#fbfafe;
+  --memo-bg:#f4edf9;
+  --memo-tape:rgba(182,142,80,.28);
+  --rule:rgba(176,146,114,.19);
+  --backdrop-bg:#d6d0df;
+  --ambient-glow:radial-gradient(circle at 84% 12%,rgba(255,244,214,.28),transparent 54%);
+  --lamp-glow:none;
+  --note-shadow:0 12px 30px rgba(48,42,74,.16),0 2px 7px rgba(48,42,74,.08);
+  --hand:"AyaHand","STKaiti","KaiTi","SimSun",cursive,serif;
+  --sans:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;
+  --paper:url("./assets/paper.webp");
+  --note-print:url("./assets/note-print.webp");
+  --clip-print:url("./assets/clip-print.webp");
+  --portrait:none;
+}
+
+:root[data-period="morning"]{
+  --backdrop-bg:#dce4ef;
+  --ambient-glow:radial-gradient(circle at 82% 8%,rgba(255,248,228,.42),transparent 55%);
+  --note-shadow:0 12px 30px rgba(46,56,88,.14),0 2px 7px rgba(46,56,88,.07);
+}
+
+:root[data-period="noon"]{
+  --backdrop-bg:#dfd7ce;
+  --ambient-glow:radial-gradient(circle at 80% 10%,rgba(255,235,196,.36),transparent 55%);
+  --note-shadow:0 12px 30px rgba(66,54,48,.14),0 2px 7px rgba(66,54,48,.07);
+}
+
+:root[data-period="night"]{
+  --paper-bg:#fdf4dc;
+  --clip-bg:#e6e4f2;
+  --clip-card:#faf8fd;
+  --memo-bg:#f1e8f8;
+  --backdrop-bg:#22243c;
+  --ambient-glow:radial-gradient(circle at 80% 12%,rgba(255,220,160,.18),transparent 54%),radial-gradient(circle at 20% 80%,rgba(44,48,88,.34),transparent 62%);
+  --lamp-glow:radial-gradient(ellipse 68% 42% at 76% 4%,rgba(255,224,158,.18),transparent 72%);
+  --note-shadow:0 14px 36px rgba(16,17,36,.36),0 3px 9px rgba(16,17,36,.18);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100%;width:100%}
+body{
+  color:var(--ink);
+  background:var(--backdrop-bg);
+  font-family:var(--sans);
+  overflow-x:clip;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  background:var(--backdrop-bg) var(--portrait) left center / cover no-repeat;
+}
+
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:var(--ambient-glow);
+}
+
+main{
+  width:min(52%,820px);
+  margin-left:auto;
+  margin-right:clamp(20px,2.8vw,56px);
+  padding:clamp(28px,4.5vh,52px) 0 64px;
+}
+
+/* Top sticky note / tear-off memo (Warm butter-cream) */
+.note-wrap{
+  position:relative;
+  margin-bottom:22px;
+}
+
+.note-wrap::after{
+  content:"";
+  position:absolute;
+  inset:7px -6px -7px 6px;
+  z-index:-1;
+  border-radius:10px 10px 14px 10px;
+  background:rgba(248,238,214,.86);
+  border:1px solid rgba(176,146,114,.22);
+  box-shadow:0 6px 18px rgba(42,36,68,.12);
+  transform:rotate(0.8deg);
+}
+
+.note-sheet{
+  position:relative;
+  padding:30px clamp(24px,3.6vw,52px) 28px;
+  border-radius:8px 8px 18px 8px;
+  border:1px solid rgba(182,150,114,.28);
+  background:
+    var(--lamp-glow),
+    linear-gradient(180deg,rgba(255,232,190,.24) 0,transparent 74px),
+    var(--paper-bg) var(--paper) center / 240px auto;
+  box-shadow:var(--note-shadow);
+  isolation:isolate;
+  overflow-wrap:anywhere;
+}
+
+/* Cute pastel kitty & blossom border print on the sticky note */
+.note-sheet::before{
+  content:"";
+  position:absolute;
+  inset:10px 10px 8px;
+  z-index:-1;
+  pointer-events:none;
+  border-radius:inherit;
+  background:var(--note-print) center / 100% 100% no-repeat;
+  opacity:.82;
+}
+
+/* Soft folded bottom-right paper corner */
+.note-sheet::after{
+  content:"";
+  position:absolute;
+  right:0;
+  bottom:0;
+  width:24px;
+  height:24px;
+  pointer-events:none;
+  background:linear-gradient(135deg,rgba(218,200,174,.55) 48%,rgba(0,0,0,.04) 50%,transparent 52%);
+  border-top-left-radius:6px;
+}
+
+/* Minimalist matte cat-ear metal paperclip at top-right */
+.cat-clip{
+  position:absolute;
+  top:-16px;
+  right:clamp(22px,3.4vw,42px);
+  width:clamp(34px,3.4vw,44px);
+  height:auto;
+  z-index:3;
+  pointer-events:none;
+  color:#b6935a;
+  transform:rotate(7deg);
+  filter:drop-shadow(0 3px 4px rgba(42,35,68,.24));
+}
+
+.dateline{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  padding-right:clamp(54px,6vw,74px);
+  margin-bottom:14px;
+  font-size:12px;
+  color:var(--muted);
+}
+
+.dateline time{
+  font:italic 15px Georgia,serif;
+  letter-spacing:.02em;
+}
+
+.edition-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:2px 10px;
+  border-radius:999px;
+  background:rgba(182,142,80,.13);
+  border:1px solid rgba(182,142,80,.26);
+  color:#7a5b33;
+  font-size:12px;
+  letter-spacing:.03em;
+}
+
+.edition-pill .star{
+  color:var(--accent-pink);
+  font-size:11px;
+}
+
+.note-sheet h1{
+  font-family:var(--hand);
+  font-size:clamp(32px,2.85vw,39px);
+  font-weight:400;
+  color:#58453a;
+  margin:8px 0 10px;
+  line-height:1.3;
+}
+
+.hand{
+  font-family:var(--hand);
+  font-size:clamp(22px,1.85vw,26px);
+  line-height:1.82;
+  letter-spacing:.01em;
+  background:repeating-linear-gradient(transparent 0 calc(1.82em - 1px),var(--rule) calc(1.82em - 1px) 1.82em);
+}
+
+.hand p{margin:0}
+.hand p+p{padding-top:.9em}
+
+.hand p.rinpen{
+  font-size:.86em;
+  line-height:1.88;
+  letter-spacing:0;
+  padding-top:.85em;
+  position:relative;
+}
+
+.rinpen img{
+  display:inline-block;
+  height:1.25em;
+  width:auto;
+  max-width:100%;
+  vertical-align:-.22em;
+}
+
+.note-text{
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+}
+
+/* Signature, stamp & optional mini sticky note */
+.sign-row{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:16px;
+  margin-top:24px;
+  padding-top:8px;
+}
+
+.sign-row.no-memo{
+  justify-content:flex-end;
+}
+
+.mini-memo{
+  position:relative;
+  flex:0 1 285px;
+  padding:15px 15px 12px;
+  background:var(--memo-bg);
+  border:1px solid rgba(146,126,198,.28);
+  border-radius:3px 3px 8px 3px;
+  box-shadow:0 5px 14px rgba(52,44,82,.12);
+  transform:rotate(-1.5deg);
+  font-family:var(--hand);
+  font-size:18px;
+  line-height:1.55;
+  color:#413956;
+}
+
+.mini-memo::before{
+  content:"";
+  position:absolute;
+  top:-7px;
+  left:24px;
+  width:52px;
+  height:14px;
+  background:var(--memo-tape);
+  border-inline:1px solid rgba(255,255,255,.45);
+  transform:rotate(2deg);
+}
+
+.mini-memo-label{
+  display:block;
+  margin-bottom:3px;
+  font-family:var(--sans);
+  font-size:11px;
+  letter-spacing:.06em;
+  color:#6c5c94;
+}
+
+/* Inline sticky-note sticker attached to clippings items (warm butter-cream over cool lavender sheet) */
+.clip-memo{
+  flex:none;
+  padding:13px 14px 11px;
+  background:linear-gradient(180deg,rgba(255,238,198,.38) 0,transparent 36px),#fff8e6;
+  border:1px solid rgba(182,146,104,.34);
+  border-radius:3px 3px 9px 3px;
+  box-shadow:0 5px 14px rgba(48,42,74,.11);
+  transform:rotate(1.2deg);
+  font-size:17px;
+  line-height:1.56;
+  color:#483c36;
+}
+
+.clip-memo::before{
+  left:50%;
+  width:48px;
+  height:13px;
+  background:rgba(154,144,216,.34);
+  transform:translateX(-50%) rotate(-1.8deg);
+}
+
+.clip-memo .mini-memo-label{
+  color:#8a6236;
+}
+
+:root[data-period="night"] .clip-memo{
+  background:linear-gradient(180deg,rgba(255,234,188,.3) 0,transparent 36px),#fcf3dc;
+}
+
+.signature-block{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:6px;
+  margin-left:auto;
+  flex-shrink:0;
+}
+
+.autograph-img{
+  display:block;
+  width:clamp(195px,21vw,265px);
+  height:auto;
+  filter:drop-shadow(0 1px 2px rgba(59,53,86,.1));
+}
+
+.stamp{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:3px 9px;
+  border:1.5px solid rgba(176,102,138,.58);
+  border-radius:6px;
+  color:#9c5379;
+  font-size:11px;
+  font-family:var(--sans);
+  letter-spacing:.06em;
+  transform:rotate(-3.5deg);
+  background:rgba(255,250,252,.65);
+  white-space:nowrap;
+}
+
+.stamp svg{
+  width:13px;
+  height:13px;
+  flex-shrink:0;
+}
+
+/* Loose-leaf clippings sheet (Cool misty lavender-periwinkle contrast + side prints) */
+.clippings{
+  position:relative;
+  margin:0 4px;
+  padding:30px clamp(26px,4vw,52px) 34px;
+  border-radius:10px;
+  border:1px solid rgba(118,108,186,.26);
+  border-top:3px solid rgba(115,110,199,.5);
+  background-color:var(--clip-bg);
+  background-image:
+    linear-gradient(90deg,rgba(232,229,245,.16),rgba(244,242,251,.84) 17%,rgba(244,242,251,.86) 83%,rgba(232,229,245,.16)),
+    var(--clip-print);
+  background-size:100% 100%,100% auto;
+  background-repeat:no-repeat,repeat-y;
+  box-shadow:0 8px 24px rgba(42,36,68,.13);
+}
+
+.clippings-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.label{
+  font-family:var(--hand);
+  font-size:28px;
+  color:#4c4476;
+}
+
+.scope,small,figcaption{
+  font-size:13px;
+  line-height:1.65;
+  color:var(--muted);
+}
+
+.scope{
+  margin:6px 0 18px;
+}
+
+article,.briefs,.gallery{
+  padding:22px 0;
+  border-top:1px dashed rgba(115,110,199,.28);
+}
+
+.gallery h2,.briefs h2{
+  font-family:var(--hand);
+  font-size:24px;
+  font-weight:400;
+  color:#4c4476;
+  margin:0 0 14px;
+}
+
+/* Polaroid cards */
+.polaroid-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:24px;
+}
+
+.polaroid{
+  position:relative;
+  padding:12px 12px 16px;
+  background:#ffffff;
+  border:1px solid rgba(115,110,199,.16);
+  border-radius:3px;
+  box-shadow:0 6px 18px rgba(48,42,74,.11);
+  transition:transform .22s ease,box-shadow .22s ease;
+}
+
+.polaroid::before{
+  content:"";
+  position:absolute;
+  top:-9px;
+  left:50%;
+  width:68px;
+  height:17px;
+  transform:translateX(-50%) rotate(-1.5deg);
+  background:rgba(154,144,216,.34);
+  border-inline:1px solid rgba(255,255,255,.5);
+  pointer-events:none;
+}
+
+.polaroid:nth-child(odd){transform:rotate(-0.85deg)}
+.polaroid:nth-child(even){transform:rotate(0.75deg)}
+.polaroid:hover{
+  transform:rotate(0deg) translateY(-2px);
+  box-shadow:0 10px 24px rgba(48,42,74,.15);
+}
+
+.polaroid figure{
+  margin:0;
+  background:var(--clip-card);
+}
+
+.polaroid img{
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:2px;
+}
+
+.polaroid figcaption{
+  padding:7px 2px 2px;
+}
+
+.print-note{
+  display:flex;
+  gap:16px;
+  align-items:baseline;
+  justify-content:space-between;
+  padding:8px 2px 0;
+}
+
+.print-note p{
+  font-size:15px;
+  line-height:1.75;
+  margin:0;
+}
+
+.print-note a{
+  white-space:nowrap;
+}
+
+/* Stories */
+.pictured{
+  display:grid;
+  grid-template-columns:minmax(0,.92fr) minmax(0,1fr);
+  gap:22px;
+  align-items:center;
+}
+
+article figure{
+  margin:0;
+  padding:6px 6px 3px;
+  background:#ffffff;
+  border:1px solid rgba(115,110,199,.16);
+  box-shadow:0 3px 10px rgba(48,42,74,.1);
+}
+
+article figure img{
+  display:block;
+  width:100%;
+  height:auto;
+}
+
+article figcaption{
+  padding:5px 4px 2px;
+}
+
+article h2{
+  font-family:var(--hand);
+  font-size:25px;
+  font-weight:400;
+  color:#403860;
+  margin:4px 0 9px;
+  line-height:1.38;
+}
+
+.storycopy p,.briefs p{
+  font-size:16px;
+  line-height:1.8;
+  margin:8px 0;
+}
+
+.briefs p{
+  margin:10px 0;
+}
+
+.briefs b{
+  color:#463f6b;
+}
+
+/* Side-by-side or tucked placement for clippings stickers */
+article.has-note:not(.pictured){
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(200px,245px);
+  gap:22px;
+  align-items:start;
+}
+
+article.has-note:not(.pictured) .clip-memo{
+  margin-top:10px;
+}
+
+.pictured.has-note .clip-memo{
+  margin-top:14px;
+  max-width:340px;
+  transform:rotate(-1deg);
+}
+
+.polaroid .clip-memo{
+  margin-top:12px;
+  transform:rotate(0.8deg);
+}
+
+.brief-item.has-note{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(185px,230px);
+  gap:18px;
+  align-items:start;
+  margin:14px 0;
+}
+
+.brief-item.has-note p{
+  margin:0;
+}
+
+.brief-item.has-note .clip-memo{
+  margin-top:2px;
+  transform:rotate(1deg);
+}
+
+a{
+  color:var(--link);
+  font-size:14px;
+  text-underline-offset:4px;
+  text-decoration-color:rgba(146,69,112,.45);
+}
+
+a:hover,a:focus-visible{
+  text-decoration-thickness:2px;
+  text-decoration-color:var(--link);
+}
+
+@media (max-width:850px){
+  body::before{
+    height:clamp(250px,38vh,360px);
+    bottom:auto;
+    background-position:24% 16%;
+  }
+  main{
+    width:100%;
+    max-width:680px;
+    margin:0 auto;
+    padding:clamp(216px,33vh,305px) 12px 44px;
+  }
+  .note-wrap{
+    width:100%;
+  }
+  .note-wrap::after{
+    inset:6px 0 -6px 0;
+    transform:rotate(0.45deg);
+  }
+  .note-sheet{
+    padding:24px 20px 22px;
+  }
+  .note-sheet::before{
+    inset:6px;
+    background-size:100% 100%;
+    opacity:.68;
+  }
+  .cat-clip{
+    width:32px;
+    top:-13px;
+    right:18px;
+  }
+  .sign-row{
+    flex-direction:column;
+    align-items:stretch;
+  }
+  .mini-memo{
+    flex:none;
+    max-width:100%;
+    transform:rotate(-0.8deg);
+  }
+  .signature-block{
+    align-items:flex-end;
+  }
+  .autograph-img{
+    width:clamp(165px,45vw,220px);
+  }
+}
+
+@media (max-width:680px){
+  article.has-note:not(.pictured),
+  .brief-item.has-note{
+    grid-template-columns:1fr;
+    gap:12px;
+  }
+  article.has-note:not(.pictured) .clip-memo,
+  .pictured.has-note .clip-memo,
+  .brief-item.has-note .clip-memo,
+  .polaroid .clip-memo{
+    max-width:100%;
+    margin-top:6px;
+    transform:rotate(-0.5deg);
+  }
+}
+
+@media (max-width:580px){
+  .pictured{
+    grid-template-columns:1fr;
+    gap:12px;
+  }
+  .clippings{
+    margin:0;
+    padding:22px 16px 26px;
+  }
+  .print-note{
+    display:block;
+  }
+  .print-note a{
+    display:inline-block;
+    margin-top:6px;
+  }
+  .dateline{
+    font-size:11px;
+    padding-right:48px;
+  }
+  .polaroid:nth-child(odd),.polaroid:nth-child(even){
+    transform:none;
+  }
+}
+
+:root{--portrait:url("./assets/portrait.webp")}</style><main>
+<div class="note-wrap">
+  <svg class="cat-clip" viewBox="0 0 48 68" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 28V16l5.5 6.8a11 11 0 0 1 11 0L35 16v32a11 11 0 0 1-22 0V24"/><path d="M19 32v14a5 5 0 0 0 10 0V30" opacity=".88"/></svg>
+  <section class="note-sheet" aria-label="公开预览便签">
+    <div class="dateline">
+      <time>2026.12.11</time>
+      <span class="edition-pill"><span class="star">✦</span>托管测试 · 公开预览</span>
+    </div>
+    <h1>静态托管预览 · 2026-12-11</h1>
+    <div class="hand"><p>这是一份公开静态托管测试页，已移除私人内容，用于检验手机在不挂代理时的直连加载速度、独立字体缓存与原帖超链接跳转效果。</p><p>页面已将原单文件拆分为轻量 HTML 与独立图片、字体资源，首次加载后会缓存字体文件。</p></div>
+    <div class="sign-row no-memo">
+      
+      <div class="signature-block">
+        
+        <span class="stamp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="7.2" cy="8.2" rx="1.7" ry="2.2" transform="rotate(-14 7.2 8.2)"/><ellipse cx="11.2" cy="6.4" rx="1.6" ry="2.2"/><ellipse cx="15.3" cy="7.5" rx="1.7" ry="2.2" transform="rotate(14 15.3 7.5)"/><ellipse cx="18.1" cy="11.2" rx="1.5" ry="2" transform="rotate(24 18.1 11.2)"/><path d="M12.2 11.1c-3.1 0-5.4 2.4-5.4 5 0 1.8 1.3 3 3.1 3 .9 0 1.5-.3 2.3-.3s1.4.3 2.3.3c1.8 0 3.1-1.2 3.1-3 0-2.6-2.3-5-5.4-5z"/></svg><span>公开预览</span></span>
+      </div>
+    </div>
+  </section>
+</div>
+<section class="clippings" aria-label="顺手夹给你的消息">
+  <div class="clippings-head"><div class="label">顺手夹给你的消息</div></div>
+  <p class="scope">说明：本页为公开静态托管测试版，已移除本地取材脚本信息与私人内容，仅保留公开图文剪报与原帖跳转链接。</p>
+  <section class="gallery"><h2>贴给你的几张图</h2><div class="polaroid-grid"><div class="polaroid"><figure><img loading="lazy" decoding="async" src="./assets/img_01.webp" alt="暗紫红光斑背景下，双黑角浅粉长发少女微仰着脸露出俏皮露齿笑，右眼呈白十字瞳孔、左眼泛红，身穿黑翻领深灰短袖衬衫配黑色蝴蝶结与银色小铃铛项圈"><figcaption>动漫咸鱼社 · 画师 Silver</figcaption></figure><div class="print-note"><p>P 站画师 Silver（ID:5594793）画的恶魔角少女，暗紫红底色衬得浅粉发丝和银铃铛很亮，微仰着头笑出一颗小虎牙，带点坏心眼的俏皮劲。</p><a href="https://www.bilibili.com/opus/1280236326838337574" target="_blank" rel="noopener noreferrer">看原动态 ↗</a></div></div><div class="polaroid"><figure><img loading="lazy" decoding="async" src="./assets/img_02.webp" alt="纯黑细碎金尘背景下，银白长发尖耳精灵少女背对镜头微低着头，双手抬过头顶轻搭交叉，修长肩背光影分明，颈后与腰际垂落着红色宝石细链"><figcaption>动漫咸鱼社 · 画师 doremy</figcaption></figure><div class="print-note"><p>P 站画师 doremy（ID:105940981）的背影人像，黑底细碎光尘把冷调银发和肩背高光衬得很干净，颈后一串红宝石细链刚好成了画面点睛。</p><a href="https://www.bilibili.com/opus/1280236082025201666" target="_blank" rel="noopener noreferrer">看原动态 ↗</a></div></div><div class="polaroid"><figure><img loading="lazy" decoding="async" src="./assets/img_03.webp" alt="暗紫夜色中，粉色高双马尾与暗红双角的恶魔少女歪头俯身微笑，左额别着黑色蝙蝠发卡、眼下印有粉色小爱心，身穿黑色蕾丝网纱短装与玫红蝴蝶结并抬手轻靠领口"><figcaption>动漫咸鱼社 · 画师 dd</figcaption></figure><div class="print-note"><p>P 站画师 dd（ID:45139812）绘制的粉发小恶魔，微俯视角配蝙蝠发卡、眼下小爱心和玫红丝带，神态带点勾人的笑意。</p><a href="https://www.bilibili.com/opus/1280235871599067143" target="_blank" rel="noopener noreferrer">看原动态 ↗</a></div></div><div class="polaroid"><figure><img loading="lazy" decoding="async" src="./assets/img_04.webp" alt="高饱和粗黑线动画画面，金长发紫袍的八云紫戴着白底红边荷叶睡帽、斜斜扬起狡黠笑容并伸出左手向前方指点，身后是紫红调霓虹光影与裂隙空间"><figcaption>幻想乡的新月 转自 あわい処 ·《操纵 2D 和 3D 境界的八云紫》</figcaption></figure><div class="print-note"><p>あわい処 新作《操纵 2D 和 3D 境界的八云紫》动画截图，粗黑线配高饱和色块，八云紫扬着坏笑伸手一指，看着特别有动感。</p><a href="https://www.bilibili.com/video/BV1iCCnz1EDq" target="_blank" rel="noopener noreferrer">看原动画 ↗</a></div></div></div></section>
+  <article class="lead pictured has-note"><figure><img loading="lazy" decoding="async" src="./assets/img_05.webp" alt="虚幻引擎 5.9 官方《功能亮点》视频封面，编辑器视口中显示荒漠科幻城市街道与 NOVA SPACE BURGERS 汉堡店前的两台跑车，左侧印有虚幻引擎白底圆标与「虚幻引擎 5.9 功能亮点」白字，下方可见编辑器工具栏与 Assistant 按钮"><figcaption>虚幻引擎官方 · UE 5.9 功能亮点视频封面</figcaption></figure><div class="storycopy"><small>虚幻引擎官方 · 今晨 01:57–02:19 · 另核实 Epic 官方 EULA 公告</small><h2>虚幻引擎 5.9 正式发布并大改 EULA：内置 Unreal MCP / Canvas、支持打包 Web，源码可公开分发且影视渲染免席位费</h2><p>今天凌晨两点多，虚幻引擎官方接连放出 UE 5.9 正式发布与新版 EULA 公告。编辑器方面，5.9 扩展了 Python 自动化脚本并新增动画、渲染与世界构建工具，原生内置 Unreal Assistant 与 Unreal MCP 方便直接接入外部 AI 代理，实验性推出人机协作生成资产的 Unreal Canvas，还重新加回了面向浏览器的 Web（WebGPU）打包目标。同步生效的新版《最终用户许可协议》大幅松绑：不仅允许向任何人公开分发虚幻源码及修改后的分支，席位许可的公司年营收门槛也提高到 1,000 万美元；只要纯做电影、短片、预告片或静帧渲染等线性内容，无论公司规模一律免席位费，且替已购席位人类用户干活的 AI 代理也不用另买席位（游戏首个 100 万美元后标准分成仍为 5%，符合条件的 Epic 全球发行版本仍为 3.5%）。</p><a href="https://www.bilibili.com/opus/1280279826288082966" target="_blank" rel="noopener noreferrer">看官方发布全文 ↗</a><aside class="mini-memo clip-memo" aria-label="顺手记"><span class="mini-memo-label">顺手记</span>自带 Unreal MCP 还能直接打包进浏览器，做渲染和调画面都免席位费了，以后想试手不用再折腾第三方桥接插件。</aside></div></article>
+  <section class="others"><article class="story pictured"><figure><img loading="lazy" decoding="async" src="./assets/img_06.webp" alt="《赛马娘 Pretty Derby》日服官推（@uma_musu）公告中文机翻截图，说明因 NHN Techorus 服务器遭受非法访问而决定迁往 AWS 加速复服，力争 12 月 23 日恢复，并宣布「寒星，点亮的不变量」剧情活动提前结束并发放全额奖励"><figcaption>yokidou 分享 ·《赛马娘》日服官推搬迁说明</figcaption></figure><div class="storycopy"><small>yokidou · 昨夜 23:59 · 另核实 4Gamer / ITmedia 报道</small><h2>Cygames 宣布停服五游全线放弃 NHN 迁往 AWS：《赛马娘》等力争圣诞前复服，仅《影之诗》安然无恙</h2><p>结合 yokidou 昨夜搬运的官方通告截图与 4Gamer、ITmedia 报道，自 12 月 7 日起因外包机房 NHN Techorus 遇袭而紧急停服的 Cygames 五款游戏，现已决定全线迁往 AWS（亚马逊云）以加快恢复服务，同时官方证实部分作品出现游戏利用数据外泄（姓名、住址、电话与邮箱等注册个人信息未受波及）。按目前公布的目标时间表，《碧蓝幻想》计划 12 月 21 日复服、《赛马娘》瞄准 12 月 23 日（当期剧情活动提前结束并全额补发积分与轮盘奖励）、《公主连结 Re:Dive》目标 12 月 24 日，另两款（《神击的巴哈姆特》《偶像大师灰姑娘星光舞台》）暂未定日；没用 NHN 服务器、照常开赛的《影之诗》也顺理成章被 yokidou 戏称成「本月 Cy 唯一一哥」。</p><a href="https://www.bilibili.com/opus/1280243800067801094" target="_blank" rel="noopener noreferrer">看动态与截图 ↗</a></div></article><article class="story"><div class="storycopy"><small>站外补充 · Anthropic 官方使用政策 / OpenAI 联合声明</small><h2>Anthropic 正式划定密码学红线：Claude 禁止用于研究破解主流加密算法，认证安全团队亦无豁免</h2><p>继 12 月 5 日 OpenAI 与 Anthropic 发联合声明收紧前沿模型密码学研究披露后，Anthropic 已于 12 月 8 日更新生效的《Usage Policy》通用条款中新增「Do Not Develop Cryptographic Attacks」禁令：所有用户一律不得借 Claude 开发或改进破解现实主流加密（含传统与后量子方案）的方法，也不得研发求解其底层安全数学难题的新技术。实时护栏现已部署在 Claude Opus 5.5、Fable 5.2 与 Mythos 5.2 上，连官方认证的 Cyber Verification Program 研究团队也不例外；常规学习科普、调用现成加密库与设计新加密协议则照常放行，Claude Code 遇误拦可通过 `/feedback` 上报。另核实昨晚风声中的 GPT-6.3 Astra 与 DeepSeek 科创板上市截至今晨均未见官方发布或正式回应。</p><a href="https://www.anthropic.com/legal/aup" target="_blank" rel="noopener noreferrer">看官方政策原文 ↗</a></div></article><article class="story has-note"><div class="storycopy"><small>站外补充 · The Game Awards 2026 · 今早 08:30 启幕</small><h2>TGA 2026 今早 08:30 开幕：《影之刃零》斩获五项提名冲刺年度游戏，与《GTA VI》等六作同台竞逐</h2><p>一年一度的 The Game Awards（TGA 2026）将于北京时间今天上午 08:30 开启展前秀、09:00 正式颁奖。今年年度最佳游戏六强名单为《影之刃零（Phantom Blade Zero）》《GTA VI》《控制：共振》《生化危机：安魂曲》《007 First Light》与《塞尔达传说：时之笛》；其中《GTA VI》以 9 项提名领跑全场，《控制：共振》与《生化危机：安魂曲》各获 6 项，《影之刃零》也拿下 5 项提名。据外媒整理，颁奖礼现场还将带来《巫师 4》《生化危机：维罗妮卡》等新播片。B 站这边雪绘Yukie 昨晚挂出今早 08:00 直播预约，凌晨四点半又特意发动态立下 flag，说要是起不来就罚自己看十集《马丽管家》。</p><a href="https://www.gamespot.com/articles/the-game-awards-2026-how-to-watch-start-times-and-what-to-expect" target="_blank" rel="noopener noreferrer">看提名与日程 ↗</a></div><aside class="mini-memo clip-memo" aria-label="补充备注"><span class="mini-memo-label">补充备注</span>《影之刃零》进了年度六强还拿了五项提名，虽然撞上《GTA VI》不太好打，上午忙完记得瞄一眼它拿没拿动作奖。</aside></article><article class="story pictured"><figure><img loading="lazy" decoding="async" src="./assets/img_07.webp" alt="《影之诗：超凡世界》12 月 9 日 WGP 练习赛对阵海报（yokidou 分享），左侧为「中速梦 · 骇鳞 WGP2026 DAY2」红发恶魔角鼓手少女，右侧为「大美土法 · 樗 使用 beita 构筑」触手巨口异兽，顶部标有 DEICIDE IN NACREHEIM 标题"><figcaption>yokidou 分享 · 骇鳞 BO10 对阵海报</figcaption></figure><div class="storycopy"><small>yokidou / 一只小飘飘 · 昨晚 19:58–22:21 · 明早 09:30 总决赛</small><h2>备战周六 WGP 2026 冠军淘汰赛：骇鳞首日全胜后连夜加练 BO10，证据土与中速梦依旧打成五五开</h2><p>昨晚《影之诗：超凡世界》WGP 2026 首日战罢，一只小飘飘也在动态里转发感叹「又是一年八强占两席 SNC 国手」。在瑞士轮打出 6-0 唯一全胜锁定八强的骇鳞昨晚并没有立刻歇着，接近九点又拉上 yokidou 紧急加练了一轮 BO10 备战明天（12 月 12 日）09:30 的八强单败淘汰赛（首轮正好对上 Beita）。据 yokidou 晚十点二十收工汇报，这场临时加赛里证据土和中速梦照旧打成五五开，折腾完十几个小时才总算各自收工休息。</p><a href="https://www.bilibili.com/opus/1280218434039185472" target="_blank" rel="noopener noreferrer">看加练动态 ↗</a></div></article></section>
+  <section class="briefs"><h2>还有这几件</h2><p><b>方舟实测、雷索纳斯兑换码与碧蓝热修 · -碱式碳酸咸鱼- / 雷索纳斯 / 碧蓝航线</b>　-碱式碳酸咸鱼- 昨晚测试了《哪些干员能战胜无限召唤的萨卡兹巫师？》；《雷索纳斯》放出联动角色梅贝尔 PV（内附兑换码 VDBEKRRD），随后在 20:54 紧急热修了梅贝尔导致游戏卡死与爱丽丝皮肤显示异常的问题；《碧蓝航线》也在 22:30 热修 10 项异常并补回「人气投票·心意回礼」与「可怖·META」活动入口；另提醒今晚 19:00 碧蓝冬日直播和《鸣潮》4.0 前瞻撞在同一个时间点。　<a href="https://www.bilibili.com/video/BV1zjCJzLEhm" target="_blank" rel="noopener noreferrer">方舟巫师塔实测 ↗</a>　<a href="https://www.bilibili.com/video/BV1sPCJzWEUJ" target="_blank" rel="noopener noreferrer">梅贝尔PV与兑换码 ↗</a>　<a href="https://www.bilibili.com/opus/1280196168922431510" target="_blank" rel="noopener noreferrer">雷索纳斯热修公告 ↗</a>　<a href="https://www.bilibili.com/opus/1280222638792245289" target="_blank" rel="noopener noreferrer">碧蓝22点半热修 ↗</a></p><p><b>东方睡前图、极光配乐与假发春日影 · 幻想乡的新月 / MIA秘境旋律 / litterzy</b>　幻想乡的新月零点搬运《操纵 2D 和 3D 境界的八云紫》之余，还顺手发了一组晚安沙雕图；MIA秘境旋律 昨晚八点上线近一小时凯尔特幻想配乐《Cant.02 极光之门》正片，适合今天干活或摸鱼当背景音；litterzy 前晚刚用 825 块的洗衣机奏完《春日影》，今晨零点半又用 82 块 5 的洛天依假发再整了一回活，凌晨一点还补了张「天冷加个外套」随拍。　<a href="https://www.bilibili.com/opus/1280258965634023425" target="_blank" rel="noopener noreferrer">新月晚安沙雕图 ↗</a>　<a href="https://www.bilibili.com/video/BV1VACEzKEXm" target="_blank" rel="noopener noreferrer">极光之门1小时配乐 ↗</a>　<a href="https://www.bilibili.com/video/BV1i1Cnz5EWv" target="_blank" rel="noopener noreferrer">假发演奏春日影 ↗</a>　<a href="https://www.bilibili.com/opus/1280259523953557545" target="_blank" rel="noopener noreferrer">litterzy凌晨加外套 ↗</a></p><p><b>动画锐评、中世纪求荐与 V 圈近况 · 英梨梨的男友 / 宅叔马克斯 / 七濑Unia / HiiroVTuber</b>　英梨梨的男友昨晚连看《魔法使之夜》剧场版与《乐园追放 2》，吐槽魔夜前四十分钟站桩对话看到犯困、乐园追放 2 剧情单薄但每十分钟一场打戏演出很痛快；宅叔马克斯在某中世纪测试版游戏里肝出一支重装步兵团，发动态向大伙求一款完整版第三人称中世纪领主游戏（能挖矿、锻造、种田、建造）；七濑Unia 今早飞回家准备练瓦打师徒杯 S4，而 HiiroVTuber、花园Serena 与夢乃栞昨晚分别因感冒咳嗽、紧张性头痛和肚子痛各自休整。　<a href="https://www.bilibili.com/opus/1280235394806317065" target="_blank" rel="noopener noreferrer">乐园追放2与魔夜锐评 ↗</a>　<a href="https://www.bilibili.com/opus/1280229338961149954" target="_blank" rel="noopener noreferrer">宅叔求中世纪领主游戏 ↗</a>　<a href="https://www.bilibili.com/opus/1280185006307672085" target="_blank" rel="noopener noreferrer">七濑准备打师徒杯 ↗</a>　<a href="https://www.bilibili.com/opus/1280194687150325764" target="_blank" rel="noopener noreferrer">Hiiro感冒休整动态 ↗</a></p><p><b>站外补充 · AI 算力基建与商用动态 · Reuters / TechCrunch</b>　路透社报道，英伟达参投的算力云厂商 Nscale 因融资受阻，暂时停工了原定为 Anthropic 供算力的西弗吉尼亚 Monarch 园区（规划投 690 亿美元），叠加通胀担忧拖累美股科技与 AI 板块隔夜普跌近 3%；同日 TechCrunch 报道 Meta 为旗下代理 Muse 新增 Adobe、HubSpot 等商业工具集成，并开始在 Meta One 订阅里测试团队商用额度和专用工作区。　<a href="https://www.reuters.com/business/nscale-temporarily-pause-work-west-virginia-ai-campus-over-financing-delays-2026-12-10/" target="_blank" rel="noopener noreferrer">Reuters停工报道 ↗</a>　<a href="https://techcrunch.com/2026/12/10/muse-now-integrates-with-adobe-hubspot-and-more-business-platforms/" target="_blank" rel="noopener noreferrer">TechCrunch报道Muse ↗</a></p></section>
+</section>
+</main></html>
