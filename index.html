@@ -719,6 +719,110 @@ a:hover,a:focus-visible{
   text-decoration-color:var(--link);
 }
 
+/* Multi-image horizontal scroll-snap carousel */
+.carousel{
+  position:relative;
+  width:100%;
+  overflow:hidden;
+  border-radius:3px;
+}
+
+.carousel-track{
+  display:flex;
+  align-items:center;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+  touch-action:pan-x pan-y;
+}
+
+.carousel-track::-webkit-scrollbar{
+  display:none;
+}
+
+.carousel-slide{
+  flex:0 0 100%;
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  scroll-snap-align:center;
+  scroll-snap-stop:always;
+}
+
+.carousel-badge{
+  position:absolute;
+  top:8px;
+  right:8px;
+  padding:2px 8px;
+  border-radius:999px;
+  background:rgba(28,25,44,.68);
+  color:#fff;
+  font-size:11.5px;
+  line-height:1.4;
+  letter-spacing:.04em;
+  pointer-events:none;
+}
+
+.carousel-nav{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.35);
+  background:rgba(28,25,44,.58);
+  color:#fff;
+  font-size:18px;
+  line-height:1;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 0 2px;
+  transition:opacity .15s ease,background .15s ease;
+}
+
+.carousel-nav.prev{left:7px}
+.carousel-nav.next{right:7px}
+.carousel-nav:hover{background:rgba(28,25,44,.82)}
+.carousel-nav:disabled{opacity:.25;cursor:default}
+
+.carousel-dots{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  padding:6px 0 2px;
+}
+
+.carousel-dot{
+  width:6px;
+  height:6px;
+  padding:0;
+  border:0;
+  border-radius:999px;
+  background:rgba(115,110,199,.28);
+  cursor:pointer;
+  transition:width .18s ease,background .18s ease;
+}
+
+.carousel-dot.is-active{
+  width:15px;
+  background:var(--accent);
+}
+
+.master-frame .carousel-dot{
+  background:rgba(242,210,148,.28);
+}
+
+.master-frame .carousel-dot.is-active{
+  background:#f2d294;
+}
+
 /* Lightbox & Archive Modal (<dialog>) */
 dialog.lightbox-dialog,dialog.archive-dialog{
   margin:auto;
@@ -755,6 +859,7 @@ dialog.lightbox-dialog::backdrop,dialog.archive-dialog::backdrop{
   position:absolute;
   top:10px;
   right:10px;
+  z-index:2;
   width:36px;
   height:36px;
   border-radius:50%;
@@ -765,6 +870,41 @@ dialog.lightbox-dialog::backdrop,dialog.archive-dialog::backdrop{
   line-height:1;
   cursor:pointer;
 }
+
+.lightbox-counter{
+  position:absolute;
+  top:12px;
+  left:12px;
+  z-index:2;
+  padding:3px 10px;
+  border-radius:999px;
+  background:rgba(36,33,54,.82);
+  border:1px solid rgba(255,255,255,.2);
+  color:#fff;
+  font-size:12.5px;
+}
+
+.lightbox-nav{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:2;
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.28);
+  background:rgba(36,33,54,.82);
+  color:#fff;
+  font-size:24px;
+  line-height:1;
+  padding:0 0 3px;
+  cursor:pointer;
+}
+
+.lightbox-prev{left:10px}
+.lightbox-next{right:10px}
+.lightbox-nav:disabled{opacity:.3;cursor:default}
+.lightbox-nav[hidden],.lightbox-counter[hidden]{display:none}
 
 .modal-card{
   position:relative;
@@ -815,7 +955,10 @@ dialog.lightbox-dialog::backdrop,dialog.archive-dialog::backdrop{
 }
 
 @media (max-width:850px){
-  body::before,body::after{
+  html,body{
+    background:var(--clip-bg);
+  }
+  .ambient-bg,body::before,body::after{
     display:none;
   }
   .hero-banner{
@@ -824,9 +967,9 @@ dialog.lightbox-dialog::backdrop,dialog.archive-dialog::backdrop{
     aspect-ratio:4 / 3;
     max-height:420px;
     overflow:hidden;
-    border-radius:0 0 22px 22px;
-    box-shadow:0 8px 22px rgba(42,36,68,.16);
-    background:#dce4ef;
+    border-radius:0;
+    box-shadow:none;
+    background:#fff8e4;
   }
   .hero-banner img{
     display:block;
@@ -838,21 +981,25 @@ dialog.lightbox-dialog::backdrop,dialog.archive-dialog::backdrop{
   }
   main{
     width:100%;
-    max-width:680px;
-    margin:-22px auto 0;
-    padding:0 8px 44px;
+    max-width:100%;
+    margin:-18px 0 0;
+    padding:0;
     position:relative;
     z-index:2;
   }
   .note-wrap{
     width:100%;
+    margin-bottom:0;
   }
   .note-wrap::after{
-    inset:6px 0 -6px 0;
-    transform:rotate(0.45deg);
+    display:none;
   }
   .note-sheet{
-    padding:22px 18px 20px;
+    border-radius:18px 18px 0 0;
+    border-inline:none;
+    border-bottom:none;
+    box-shadow:0 -4px 16px rgba(42,36,68,.12);
+    padding:22px 16px 22px;
   }
   .note-sheet::before{
     inset:6px;
@@ -878,7 +1025,14 @@ dialog.lightbox-dialog::backdrop,dialog.archive-dialog::backdrop{
   }
   .clippings{
     margin:0;
-    padding:20px 15px 24px;
+    border-radius:0;
+    border-inline:none;
+    border-bottom:none;
+    box-shadow:none;
+    padding:22px 14px 36px;
+  }
+  .carousel-nav{
+    display:none;
   }
   .polaroid-grid{
     grid-template-columns:minmax(0,1fr);
@@ -930,13 +1084,13 @@ dialog.lightbox-dialog::backdrop,dialog.archive-dialog::backdrop{
     <section class="note-sheet" aria-label="绫语外拍签">
       <div class="dateline">
         <time>2026.12.11</time>
-        <span class="edition-pill"><span class="star">✦</span>绫语外拍签 · 西安 Cosplay 试刊 v2</span>
+        <span class="edition-pill"><span class="star">✦</span>绫语外拍签 · 西安 Cosplay 试刊 v3</span>
         <button type="button" class="archive-btn" id="openArchiveBtn">往期合集 (1)</button>
       </div>
       <h1>西安冬日外拍与 Cosplay 摄影参考</h1>
-      <div class="hand"><p>第二版试刊按大家更常翻用的顺序收紧了篇幅：动作参考缩成「一组九宫格模板 + 一组站台廊桥实拍」，出外景前扫一眼就能直接照着摆。</p><p>西安外景全部换成今年十一月同季发布的实地攻略，带着具体机位、实拍样例和灯具或光线时段；构图与布光栏也加到了四套完整图解，出门前点顶部快捷标签直接跳过去看就行。</p></div>
+      <div class="hand"><p>第三版清掉了带推广性质的打卡探店帖，西安外景全部留下摄影师和 Coser 真实出片的同季攻略：正和医院家属院楼梯间、灞河漕渠驿滩涂、以及去年十一月中旬实测的大唐芙蓉园夜拍。</p><p>大师赏析加到了三组（Koichi、Thomas Alber、Hannes Caspar），另外只要图框右上角标了「1 / N」，都能直接左滑翻看同组多张照片或第二套灯位图，点进大图也支持左右划着看。</p></div>
       <div class="sign-row">
-        <aside class="mini-memo" aria-label="绫插一嘴"><span class="mini-memo-label">绫插一嘴</span>十二月中旬西安太阳斜得早，室外景建议两点到四点半前拍完，天擦黑再转进楼梯间、地下酒窖或暖灯木屋补夜拍；页面里每张图点开都能放大看清灯位文字。</aside>
+        <aside class="mini-memo" aria-label="绫插一嘴"><span class="mini-memo-label">绫插一嘴</span>这版手机端改成卡片全铺满，带角标的图片直接左滑就能翻下一张；室外冷天夜拍记得多备暖宝宝，进景区前也提前问清反光板或灯架能不能带进去。</aside>
         <div class="signature-block">
           <span class="stamp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="7.2" cy="8.2" rx="1.7" ry="2.2" transform="rotate(-14 7.2 8.2)"/><ellipse cx="11.2" cy="6.4" rx="1.6" ry="2.2"/><ellipse cx="15.3" cy="7.5" rx="1.7" ry="2.2" transform="rotate(14 15.3 7.5)"/><ellipse cx="18.1" cy="11.2" rx="1.5" ry="2" transform="rotate(24 18.1 11.2)"/><path d="M12.2 11.1c-3.1 0-5.4 2.4-5.4 5 0 1.8 1.3 3 3.1 3 .9 0 1.5-.3 2.3-.3s1.4.3 2.3.3c1.8 0 3.1-1.2 3.1-3 0-2.6-2.3-5-5.4-5z"/></svg><span>绫整理</span></span>
         </div>
@@ -948,7 +1102,7 @@ dialog.lightbox-dialog::backdrop,dialog.archive-dialog::backdrop{
     <div class="clippings-head">
       <div class="label">本周外拍剪报与动作库</div>
     </div>
-    <p class="scope">取材范围：小红书与抖音公开实拍参考（2026-12-11 二版整理）。同季西安外景均为 2026 年 11 月实发攻略，附机位路线、布光拆解与原帖直达链接。</p>
+    <p class="scope">取材范围：小红书与抖音纯实拍 Cosplay 参考（2026-12-11 三版整理，已过滤探店软广）。同季西安外景为 2025 年 11 月与 2026 年 11 月实发攻略，多图支持左滑翻页。</p>
     <nav class="jump-nav" aria-label="栏目快速跳转">
       <a class="jump-pill" href="#sec-poses">动作姿势</a>
       <a class="jump-pill" href="#sec-locations">西安外景</a>
@@ -957,14 +1111,9 @@ dialog.lightbox-dialog::backdrop,dialog.archive-dialog::backdrop{
       <a class="jump-pill" href="#sec-color">调色后期</a>
     </nav>
 
-    <section id="sec-poses" class="gallery sec-block"><h2 class="sec-title">拍照动作与姿势参考 <span class="sec-sub">点图可放大</span></h2><div class="polaroid-grid">
+    <section id="sec-poses" class="gallery sec-block"><h2 class="sec-title">拍照动作与姿势参考 <span class="sec-sub">点图放大 · 多图可左滑</span></h2><div class="polaroid-grid">
         <div class="polaroid">
-          <figure>
-            <button type="button" class="zoom-btn" data-zoom-btn="1" aria-label="放大查看：黄黑古风服装角色在白墙黑瓦庭院里的九宫格动作示例图">
-              <img src="./assets/item_08.webp" alt="黄黑古风服装角色在白墙黑瓦庭院里的九宫格动作示例图" loading="lazy" decoding="async">
-            </button>
-            <figcaption>抖音 · 泡泡oO</figcaption>
-          </figure>
+          <figure><button type="button" class="zoom-btn" data-zoom-btn="1" data-group="pose-0" data-index="0" aria-label="放大查看：黄黑古风服装角色在白墙黑瓦庭院里的九宫格动作示例图"><img src="./assets/item_14.webp" alt="黄黑古风服装角色在白墙黑瓦庭院里的九宫格动作示例图" loading="lazy" decoding="async"></button><figcaption>抖音 · 泡泡oO</figcaption></figure>
           <div class="print-note">
             <div class="cos-tags"><span class="cos-tag">九宫格动作模板</span><span class="cos-tag">古风 / 庭院</span></div>
             <p>带文字批注的九宫格摆姿：席地托颌、交臂蹲坐、跪姿展掌、盘坐托腮到倚柱抬臂都标得很清楚，坐姿把小腿斜向前伸更显腿长比例。</p>
@@ -972,60 +1121,131 @@ dialog.lightbox-dialog::backdrop,dialog.archive-dialog::backdrop{
           </div>
         </div>
         <div class="polaroid">
-          <figure>
-            <button type="button" class="zoom-btn" data-zoom-btn="1" aria-label="放大查看：红发制服角色在日光斜射的站台廊桥里的三格电影感机位">
-              <img src="./assets/item_09.webp" alt="红发制服角色在日光斜射的站台廊桥里的三格电影感机位" loading="lazy" decoding="async">
-            </button>
-            <figcaption>小红书 · 按时吃饭不熬夜</figcaption>
-          </figure>
+          
+      <figure>
+        <div class="carousel" data-carousel="1">
+          <div class="carousel-track" role="region" aria-label="小红书 · 按时吃饭不熬夜（左滑看单张），可左右滑动切换">
+            
+      <div class="carousel-slide">
+        <button type="button" class="zoom-btn" data-zoom-btn="1" data-group="pose-1" data-index="0" aria-label="放大查看第 1 张：红发制服角色在日光斜射的站台廊桥里的三格电影感机位">
+          <img src="./assets/item_15.webp" alt="红发制服角色在日光斜射的站台廊桥里的三格电影感机位" loading="lazy" decoding="async">
+        </button>
+      </div>
+      <div class="carousel-slide">
+        <button type="button" class="zoom-btn" data-zoom-btn="1" data-group="pose-1" data-index="1" aria-label="放大查看第 2 张：站在天桥通道中央逆光回头的半身电影感构图">
+          <img src="./assets/item_16.webp" alt="站在天桥通道中央逆光回头的半身电影感构图" loading="lazy" decoding="async">
+        </button>
+      </div>
+      <div class="carousel-slide">
+        <button type="button" class="zoom-btn" data-zoom-btn="1" data-group="pose-1" data-index="2" aria-label="放大查看第 3 张：站台立柱旁单脚屈膝全身姿配合地面斜射光影">
+          <img src="./assets/item_17.webp" alt="站台立柱旁单脚屈膝全身姿配合地面斜射光影" loading="lazy" decoding="async">
+        </button>
+      </div>
+          </div>
+          <span class="carousel-badge" aria-hidden="true">1 / 3</span>
+          <button type="button" class="carousel-nav prev" data-carousel-nav="-1" aria-label="上一张" disabled>‹</button>
+          <button type="button" class="carousel-nav next" data-carousel-nav="1" aria-label="下一张">›</button>
+          <div class="carousel-dots" aria-hidden="true"><button type="button" class="carousel-dot is-active" data-carousel-dot="0" tabindex="-1"></button><button type="button" class="carousel-dot" data-carousel-dot="1" tabindex="-1"></button><button type="button" class="carousel-dot" data-carousel-dot="2" tabindex="-1"></button></div>
+        </div>
+        <figcaption>小红书 · 按时吃饭不熬夜（左滑看单张）</figcaption>
+      </figure>
           <div class="print-note">
             <div class="cos-tags"><span class="cos-tag">站台廊桥实拍</span><span class="cos-tag">现代 / 电影感</span></div>
-            <p>天桥与站台通道三连取景：斜靠栏杆让视线沿扶手延伸、逆光回头带出长发轮廓光，再补一张靠柱单脚屈膝全身图，很适合西安天桥或地铁高架通道复刻。</p>
+            <p>天桥与站台通道三连取景（左滑看同组单张）：斜靠栏杆让视线沿扶手延伸、逆光回头带出长发轮廓光，再补一张靠柱单脚屈膝全身图，很适合西安天桥或高架地铁站复刻。</p>
             <a href="https://www.xiaohongshu.com/explore/6a9cf47a0000000012002544?xsec_token=ABxWF_rKXw-SV9lxFlBMwYvSGBYmntIzgNSVM4yrfgLl4=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">看原帖 ↗</a>
           </div>
         </div></div></section>
 
     <section id="sec-locations" class="sec-block">
       <h2 class="sec-title" style="margin-top:22px">西安 Cos 外景机位 <span class="sec-sub">踩点与出片参考</span></h2>
-      <article class="lead pictured has-note"><figure><button type="button" class="zoom-btn" data-zoom-btn="1" aria-label="放大查看：正和医院家属院楼梯间｜两闪一常亮夜拍机位"><img src="./assets/item_01.webp" alt="正和医院家属院楼梯间｜两闪一常亮夜拍机位" loading="lazy" decoding="async"></button><figcaption>实拍与地图标点 · Rain．（第五期）</figcaption></figure>
+      <article class="lead pictured has-note"><figure><button type="button" class="zoom-btn" data-zoom-btn="1" data-group="loc-0" data-index="0" aria-label="放大查看：正和医院家属院楼梯间｜两闪一常亮夜拍机位"><img src="./assets/item_01.webp" alt="正和医院家属院楼梯间｜两闪一常亮夜拍机位" loading="lazy" decoding="async"></button><figcaption>实拍与地图标点 · Rain．（第五期）</figcaption></figure>
       <div class="storycopy">
         <small>2026-11-23 · 抖音 · Rain． · 西影路附近</small>
         <h2>正和医院家属院楼梯间｜两闪一常亮夜拍机位</h2>
         <div class="cos-tags"><span class="cos-tag">暗调楼梯</span><span class="cos-tag">两闪一常亮</span><span class="cos-tag">避风室内</span></div>
-        <p>今年十一月下旬刚整理出的西安同城实拍点位，原图上半部分直接给出楼梯拐角机位与绿色环境光效，下半部分附带「陕西正和医院住院部家属院」地图定位。拍摄器材明确记录为相机 A7R5 配两盏闪光灯加一盏常亮灯，深色墙面与铁栏杆冬天避风好拍，适合机能、赛博或悬疑向角色。</p>
+        <p>十一月下旬刚整理的西安同城实拍点位，原图上栏直接给出楼梯拐角实拍与绿色环境光效，下栏附带「陕西正和医院住院部家属院」地图定位。拍摄器材记录为 A7R5 配两盏闪光灯加一盏常亮灯，深色墙面与铁栏杆冬天避风好拍，适合机能、赛博或悬疑向角色。</p>
         <a href="https://www.douyin.com/note/7711206082785373605" target="_blank" rel="noopener noreferrer">看原帖 ↗</a>
-        <aside class="mini-memo clip-memo" aria-label="布光提示"><span class="mini-memo-label">布光提示</span>楼梯间纵深窄、反光强，一盏闪灯装色纸打墙面营造氛围底色，一盏小常亮正面偏侧补脸，另一盏从上层台阶斜向下勾轮廓就够。</aside>
+        <aside class="mini-memo clip-memo" aria-label="布光提示"><span class="mini-memo-label">布光提示</span>楼梯间纵深窄、反光强，一盏闪灯装色纸打墙面做环境底色，一盏小常亮正面偏侧补脸，另一盏从上层台阶斜向下勾轮廓就够。</aside>
       </div></article>
-      <article class="story pictured has-note"><figure><button type="button" class="zoom-btn" data-zoom-btn="1" aria-label="放大查看：张裕瑞那城堡酒庄｜石砌回廊与地下酒窖冬拍"><img src="./assets/item_02.webp" alt="张裕瑞那城堡酒庄｜石砌回廊与地下酒窖冬拍" loading="lazy" decoding="async"></button><figcaption>实地机位合集 · 111（2026-11）</figcaption></figure>
+      <article class="story pictured has-note"><figure><button type="button" class="zoom-btn" data-zoom-btn="1" data-group="loc-1" data-index="0" aria-label="放大查看：灞河漕渠驿滩涂｜旷野砾石与河岸实拍点位"><img src="./assets/item_02.webp" alt="灞河漕渠驿滩涂｜旷野砾石与河岸实拍点位" loading="lazy" decoding="async"></button><figcaption>实拍与地图标点 · Rain．（第四期）</figcaption></figure>
       <div class="storycopy">
-        <small>2026-11-16 · 小红书 · 111 · 咸阳/西安 1h 车程</small>
-        <h2>张裕瑞那城堡酒庄｜石砌回廊与地下酒窖冬拍</h2>
-        <div class="cos-tags"><span class="cos-tag">欧式西幻</span><span class="cos-tag">地下酒窖避风</span><span class="cos-tag">16-18点夕阳</span></div>
-        <p>十一月中旬刚出炉的四分区踩点攻略：室外有喷泉雕塑广场、城堡石砌回廊与塔楼、外围草坪，室内还有地下酒窖橡木桶长廊。大裙摆、披风和铠甲系角色很贴合，原帖建议 16:00 到 18:00 拍柔和夕阳，冬天太阳下得快，室外部分提前到 15:15–16:30 拍完正好转进地下酒窖拍暗调灯光。</p>
-        <a href="https://www.xiaohongshu.com/explore/6afa91b1000000002c00c993?xsec_token=ABUxMAw_4CH0IEgb2ssapc8hdTNl8lHMzL_YiTW2spexM=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">看原帖 ↗</a>
-        <aside class="mini-memo clip-memo" aria-label="转场建议"><span class="mini-memo-label">转场建议</span>地下酒窖通道较暗但完全不吹风，带一盏手持棒灯或小型柔光球就能在橡木桶走廊里直接补拍冷暖撞色特写。</aside>
-      </div></article><article class="story pictured has-note"><figure><button type="button" class="zoom-btn" data-zoom-btn="1" aria-label="放大查看：浐灞九溪雨林部落｜冬日飘雪木屋与壁炉暖光"><img src="./assets/item_03.webp" alt="浐灞九溪雨林部落｜冬日飘雪木屋与壁炉暖光" loading="lazy" decoding="async"></button><figcaption>冬季实拍踩点 · 李七安的旅行手账（2026-11）</figcaption></figure>
+        <small>2026-11-02 · 抖音 · Rain． · 灞河东岸</small>
+        <h2>灞河漕渠驿滩涂｜旷野砾石与河岸实拍点位</h2>
+        <div class="cos-tags"><span class="cos-tag">旷野海岸感</span><span class="cos-tag">低角度广角</span><span class="cos-tag">明日方舟向</span></div>
+        <p>十一月初刚整理出的第四期实拍场地，导航在灞河东岸「漕渠驿」（观鸟塔、滋水榭对面河畔）。河边荒石坡、枯草丛和远处跨河大桥组合出很干净的冷峻旷野背景，适合海嗣、废土或孤寂旅人题材，低机位仰拍能避开两岸杂景直收蓝天与长桥线。</p>
+        <a href="https://www.douyin.com/note/7703400400380071206" target="_blank" rel="noopener noreferrer">看原帖 ↗</a>
+        <aside class="mini-memo clip-memo" aria-label="外景提醒"><span class="mini-memo-label">外景提醒</span>河滩石头不平且冬日河风较冷，穿高跟或露腿服饰最好带上折叠软垫和长羽绒服随时披着；下午三点前后顺侧光拍质感最好。</aside>
+      </div></article><article class="story pictured has-note">
+      <figure>
+        <div class="carousel" data-carousel="1">
+          <div class="carousel-track" role="region" aria-label="大唐芙蓉园夜景正片｜双后勤举灯与暖檐红灯笼，可左右滑动切换">
+            
+      <div class="carousel-slide">
+        <button type="button" class="zoom-btn" data-zoom-btn="1" data-group="loc-2" data-index="0" aria-label="放大查看第 1 张：大唐芙蓉园红灯笼长廊与水边夜景四格实拍成片">
+          <img src="./assets/item_03.webp" alt="大唐芙蓉园红灯笼长廊与水边夜景四格实拍成片" loading="lazy" decoding="async">
+        </button>
+      </div>
+      <div class="carousel-slide">
+        <button type="button" class="zoom-btn" data-zoom-btn="1" data-group="loc-2" data-index="1" aria-label="放大查看第 2 张：走廊红灯笼背景配合高饱和暖调轮廓光的手持莲灯近照">
+          <img src="./assets/item_04.webp" alt="走廊红灯笼背景配合高饱和暖调轮廓光的手持莲灯近照" loading="lazy" decoding="async">
+        </button>
+      </div>
+      <div class="carousel-slide">
+        <button type="button" class="zoom-btn" data-zoom-btn="1" data-group="loc-2" data-index="2" aria-label="放大查看第 3 张：木柱走廊框式构图坐姿夜景成片">
+          <img src="./assets/item_05.webp" alt="木柱走廊框式构图坐姿夜景成片" loading="lazy" decoding="async">
+        </button>
+      </div>
+          </div>
+          <span class="carousel-badge" aria-hidden="true">1 / 3</span>
+          <button type="button" class="carousel-nav prev" data-carousel-nav="-1" aria-label="上一张" disabled>‹</button>
+          <button type="button" class="carousel-nav next" data-carousel-nav="1" aria-label="下一张">›</button>
+          <div class="carousel-dots" aria-hidden="true"><button type="button" class="carousel-dot is-active" data-carousel-dot="0" tabindex="-1"></button><button type="button" class="carousel-dot" data-carousel-dot="1" tabindex="-1"></button><button type="button" class="carousel-dot" data-carousel-dot="2" tabindex="-1"></button></div>
+        </div>
+        <figcaption>实拍夜景客片 · 约束契（左滑看单张）</figcaption>
+      </figure>
       <div class="storycopy">
-        <small>2026-11-24 · 小红书 · 李七安的旅行手账 · 浐灞湿地西南门</small>
-        <h2>浐灞九溪雨林部落｜冬日飘雪木屋与壁炉暖光</h2>
-        <div class="cos-tags"><span class="cos-tag">整点飘雪</span><span class="cos-tag">木屋暖灯</span><span class="cos-tag">独立空调取暖</span></div>
-        <p>导航「国家浐灞湿地公园西南门」直达，十一月底实测的四处冬日机位：泰式茅草木屋暖灯、积雪松树、林间溪流和壁炉火光区。下午 15:00 到 17:00 自然光柔和不刺眼，17:00、18:00、19:00、20:00 整点人工飘雪配暖黄灯串很出片；园内带空调的独立木屋还能顺便换装取暖（门票 69 元，园内用餐可免票）。</p>
-        <a href="https://www.xiaohongshu.com/explore/6b059ea5000000002a02f9fe?xsec_token=ABb_DZ2t033FlfI-GMOvjx-2SYvJ5AoNCcA-MIcVyRjoE=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">看原帖 ↗</a>
-        <aside class="mini-memo clip-memo" aria-label="灯光参考"><span class="mini-memo-label">灯光参考</span>傍晚亮串灯后，快门别压太低，顺着木屋檐下的暖光给面部补一点微弱暖调常亮光，逆雪飘过镜头前会有好看的暖色光斑。</aside>
+        <small>2025-11-15 · 小红书 · 约束契 · 曲江新区</small>
+        <h2>大唐芙蓉园夜景正片｜双后勤举灯与暖檐红灯笼</h2>
+        <div class="cos-tags"><span class="cos-tag">古风夜景</span><span class="cos-tag">后勤举灯实战</span><span class="cos-tag">去年同季</span></div>
+        <p>去年十一月中旬实测分享：作者提到大唐芙蓉园当时对 Cos 拍摄的管控比之前松了不少，但为保证夜拍出片仍带了两位后勤专门举灯跟着跑。长廊木柱可以做现成框式构图，屋檐金瓦与红灯笼天生带暖调底色，贴着人物后侧补一盏强轮廓光马上通透。</p>
+        <a href="https://www.xiaohongshu.com/explore/6918480c000000000d035431?xsec_token=ABa1vely2w7GfZlOKhNNVm25I-x6thYP0s6CAzhzlXNFA=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">看原帖 ↗</a>
+        <aside class="mini-memo clip-memo" aria-label="入园提示"><span class="mini-memo-label">入园提示</span>景区内人流较大且保安规则随时可能收紧，尽量别支大型占地三脚灯架，改用后勤手持轻便棒灯或小灯架配合移动补光更省心。</aside>
       </div></article>
     </section>
 
     <section id="sec-lighting" class="sec-block">
       <h2 class="sec-title" style="margin-top:22px">构图与布光拆解 <span class="sec-sub">外景与暗调实战</span></h2>
-      <article class="story pictured has-note"><figure><button type="button" class="zoom-btn" data-zoom-btn="1" aria-label="放大查看：古风室内五灯位实拍｜窗光感与面部均匀兼顾"><img src="./assets/item_04.webp" alt="古风室内五灯位实拍｜窗光感与面部均匀兼顾" loading="lazy" decoding="async"></button><figcaption>成片与灯位图 · 超级飞行员丸子</figcaption></figure>
+      <article class="story pictured has-note">
+      <figure>
+        <div class="carousel" data-carousel="1">
+          <div class="carousel-track" role="region" aria-label="古风室内五灯位实拍｜窗光感与面部均匀兼顾，可左右滑动切换">
+            
+      <div class="carousel-slide">
+        <button type="button" class="zoom-btn" data-zoom-btn="1" data-group="light-0" data-index="0" aria-label="放大查看第 1 张：古风室内五灯位光路示意图与成品对比">
+          <img src="./assets/item_06.webp" alt="古风室内五灯位光路示意图与成品对比" loading="lazy" decoding="async">
+        </button>
+      </div>
+      <div class="carousel-slide">
+        <button type="button" class="zoom-btn" data-zoom-btn="1" data-group="light-0" data-index="1" aria-label="放大查看第 2 张：同组古风窗影实景棚高清单张成片">
+          <img src="./assets/item_07.webp" alt="同组古风窗影实景棚高清单张成片" loading="lazy" decoding="async">
+        </button>
+      </div>
+          </div>
+          <span class="carousel-badge" aria-hidden="true">1 / 2</span>
+          <button type="button" class="carousel-nav prev" data-carousel-nav="-1" aria-label="上一张" disabled>‹</button>
+          <button type="button" class="carousel-nav next" data-carousel-nav="1" aria-label="下一张">›</button>
+          <div class="carousel-dots" aria-hidden="true"><button type="button" class="carousel-dot is-active" data-carousel-dot="0" tabindex="-1"></button><button type="button" class="carousel-dot" data-carousel-dot="1" tabindex="-1"></button></div>
+        </div>
+        <figcaption>灯位图与成片 · 超级飞行员丸子（左滑看成片）</figcaption>
+      </figure>
       <div class="storycopy">
         <small>小红书 · 超级飞行员丸子 · 室内五灯图解</small>
         <h2>古风室内五灯位实拍｜窗光感与面部均匀兼顾</h2>
         <div class="cos-tags"><span class="cos-tag">古风 / 棚拍</span><span class="cos-tag">五灯图解</span><span class="cos-tag">暖调斜光</span></div>
-        <p>图上把五盏灯的位置和作用标得很直白：高处 150W 配菲涅尔打主轮廓与头光、200xs 加 90 柔光箱从侧前方打平人脸阴影、地面 4300K 条灯补亮前景与腿部免得发黑，再用 150W 成像灯往背景墙打窗影与暖色环境光。</p>
+        <p>图上把五盏灯的位置和作用标得很直白：高处 150W 配菲涅尔打主轮廓与头光、200xs 加 90 柔光箱从侧前方打平人脸阴影、地面 4300K 条灯补亮前景与腿部免得发黑，再用 150W 成像灯往背景墙打窗影与暖色环境光。左滑可看全尺寸成片细节。</p>
         <a href="https://www.xiaohongshu.com/explore/68d11b4f000000001301a952?xsec_token=ABLqCbOv0bUZQQpSyJdn8T0WvHfWcCT1HQXHEL7r7wI5I=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">看原帖 ↗</a>
         <aside class="mini-memo clip-memo" aria-label="轻装减配法"><span class="mini-memo-label">轻装减配法</span>人手或灯具不够时抓最关键的两盏就行：侧逆一盏硬光负责拉窗影和轮廓，正面侧 45° 补一盏柔光箱保住肤色和眼神光。</aside>
-      </div></article><article class="story pictured has-note"><figure><button type="button" class="zoom-btn" data-zoom-btn="1" aria-label="放大查看：夜阶梯暗调双灯位｜24mm 广角单人也能布"><img src="./assets/item_05.webp" alt="夜阶梯暗调双灯位｜24mm 广角单人也能布" loading="lazy" decoding="async"></button><figcaption>参数与灯位图 · 跟耿鬼学拍照</figcaption></figure>
+      </div></article><article class="story pictured has-note"><figure><button type="button" class="zoom-btn" data-zoom-btn="1" data-group="light-1" data-index="0" aria-label="放大查看：夜阶梯暗调双灯位｜24mm 广角单人也能布"><img src="./assets/item_08.webp" alt="夜阶梯暗调双灯位｜24mm 广角单人也能布" loading="lazy" decoding="async"></button><figcaption>参数与灯位图 · 跟耿鬼学拍照</figcaption></figure>
       <div class="storycopy">
         <small>小红书 · 跟耿鬼学拍照 · 24mm 夜拍</small>
         <h2>夜阶梯暗调双灯位｜24mm 广角单人也能布</h2>
@@ -1033,20 +1253,69 @@ dialog.lightbox-dialog::backdrop,dialog.archive-dialog::backdrop{
         <p>样片参数为 24mm、F2.8、1/125s、ISO125。把主光（AD200）架在台阶上方高处顺着扶手往下斜打，机位旁边再放一盏小体积 CX100 常亮辅光近距离补出面部和腿部细节，整条楼梯的明暗节奏立刻清楚。</p>
         <a href="https://www.xiaohongshu.com/explore/6aaabc9d000000000d0271f5?xsec_token=ABDz26L_G_rzFMxb1RTK69DGVTt4ySOsomYf46fRfrBdM=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">看原帖 ↗</a>
         <aside class="mini-memo clip-memo" aria-label="绫插一嘴"><span class="mini-memo-label">绫插一嘴</span>晚上在户外台阶拍暗调特别容易被路灯干扰，把相机快门或光圈收暗半档，只让主光扫亮角色身边一两级台阶，废背景自然就隐掉了。</aside>
-      </div></article><article class="story pictured has-note"><figure><button type="button" class="zoom-btn" data-zoom-btn="1" aria-label="放大查看：暗调正片三灯布光｜成像聚光搭配藏底冷副光"><img src="./assets/item_06.webp" alt="暗调正片三灯布光｜成像聚光搭配藏底冷副光" loading="lazy" decoding="async"></button><figcaption>成片与设备色温图 · 冰冰红茶</figcaption></figure>
+      </div></article><article class="story pictured has-note">
+      <figure>
+        <div class="carousel" data-carousel="1">
+          <div class="carousel-track" role="region" aria-label="暗调正片双套灯位图解｜成像聚光与卷布灯冷暖，可左右滑动切换">
+            
+      <div class="carousel-slide">
+        <button type="button" class="zoom-btn" data-zoom-btn="1" data-group="light-2" data-index="0" aria-label="放大查看第 1 张：第一套书堆暗调三灯位：成像聚光加藏凳底方块灯示意图">
+          <img src="./assets/item_09.webp" alt="第一套书堆暗调三灯位：成像聚光加藏凳底方块灯示意图" loading="lazy" decoding="async">
+        </button>
+      </div>
+      <div class="carousel-slide">
+        <button type="button" class="zoom-btn" data-zoom-btn="1" data-group="light-2" data-index="1" aria-label="放大查看第 2 张：第二套桌面近景四灯位：锐鹰卷布灯与机内3200K色温示意图">
+          <img src="./assets/item_10.webp" alt="第二套桌面近景四灯位：锐鹰卷布灯与机内3200K色温示意图" loading="lazy" decoding="async">
+        </button>
+      </div>
+          </div>
+          <span class="carousel-badge" aria-hidden="true">1 / 2</span>
+          <button type="button" class="carousel-nav prev" data-carousel-nav="-1" aria-label="上一张" disabled>‹</button>
+          <button type="button" class="carousel-nav next" data-carousel-nav="1" aria-label="下一张">›</button>
+          <div class="carousel-dots" aria-hidden="true"><button type="button" class="carousel-dot is-active" data-carousel-dot="0" tabindex="-1"></button><button type="button" class="carousel-dot" data-carousel-dot="1" tabindex="-1"></button></div>
+        </div>
+        <figcaption>两套实拍灯位图 · 冰冰红茶（左滑看第二套）</figcaption>
+      </figure>
       <div class="storycopy">
-        <small>小红书 · 冰冰红茶 · 暗调三灯投影</small>
-        <h2>暗调正片三灯布光｜成像聚光搭配藏底冷副光</h2>
-        <div class="cos-tags"><span class="cos-tag">暗调剧情</span><span class="cos-tag">成像镜头</span><span class="cos-tag">冷暖色温差</span></div>
-        <p>相机 A7C2 机内色温固定在 5500K。顶部前方用南光常亮灯加成像镜头（6500K）打出一束集中聚光框住角色与书堆，椅凳下方藏一盏南光方块灯（5000K）轻轻托亮下半身暗部，左侧低位补思锐 T30 棒灯（6500K）拉出书脊纹理。</p>
+        <small>小红书 · 冰冰红茶 · 一组正片两套布光</small>
+        <h2>暗调正片双套灯位图解｜成像聚光与卷布灯冷暖</h2>
+        <div class="cos-tags"><span class="cos-tag">暗调剧情</span><span class="cos-tag">成像镜头</span><span class="cos-tag">双灯位图</span></div>
+        <p>第一套（机内 5500K）：顶前用南光常亮加成像镜头（6500K）切出主角暖亮聚光区，凳底藏南光方块灯（5000K）补腿部，低位补思锐 T30 棒灯（6500K）；左滑看第二套桌面近景（机内 3200K）：顶上锐鹰卷布灯（6500K）加侧前飞面常亮，再配 4800K 思锐棒灯打桌面暖光。</p>
         <a href="https://www.xiaohongshu.com/explore/68d12bfb000000000e0335cd?xsec_token=ABLqCbOv0bUZQQpSyJdn8T0aunIewuGhFxshoXLL3cKhA=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">看原帖 ↗</a>
-        <aside class="mini-memo clip-memo" aria-label="色温巧思"><span class="mini-memo-label">色温巧思</span>成像灯直接切光斑比后期硬压暗角自然得多；把辅助方块灯藏在椅子或台阶死角里，既提亮袜子腿部细节又不会穿帮。</aside>
-      </div></article><article class="story pictured has-note"><figure><button type="button" class="zoom-btn" data-zoom-btn="1" aria-label="放大查看：白棚四灯与米菠萝反光板｜附画面发平避坑总结"><img src="./assets/item_07.webp" alt="白棚四灯与米菠萝反光板｜附画面发平避坑总结" loading="lazy" decoding="async"></button><figcaption>俯拍灯位与复盘 · 克洛洛</figcaption></figure>
+        <aside class="mini-memo clip-memo" aria-label="色温巧思"><span class="mini-memo-label">色温巧思</span>用机内色温定基准，再让主光和辅光拉开 1500K 左右色温差，冷调主光配局部暖灯珠在画面里会非常干净。</aside>
+      </div></article><article class="story pictured has-note">
+      <figure>
+        <div class="carousel" data-carousel="1">
+          <div class="carousel-track" role="region" aria-label="白棚四灯与米菠萝反光板｜附画面发平避坑总结，可左右滑动切换">
+            
+      <div class="carousel-slide">
+        <button type="button" class="zoom-btn" data-zoom-btn="1" data-group="light-3" data-index="0" aria-label="放大查看第 1 张：白棚四灯与米菠萝反光板俯拍示意图及成片对照">
+          <img src="./assets/item_11.webp" alt="白棚四灯与米菠萝反光板俯拍示意图及成片对照" loading="lazy" decoding="async">
+        </button>
+      </div>
+      <div class="carousel-slide">
+        <button type="button" class="zoom-btn" data-zoom-btn="1" data-group="light-3" data-index="1" aria-label="放大查看第 2 张：白棚近景成片：柔光面光下的清晰五官与肤色细节">
+          <img src="./assets/item_12.webp" alt="白棚近景成片：柔光面光下的清晰五官与肤色细节" loading="lazy" decoding="async">
+        </button>
+      </div>
+      <div class="carousel-slide">
+        <button type="button" class="zoom-btn" data-zoom-btn="1" data-group="light-3" data-index="2" aria-label="放大查看第 3 张：白棚桌台道具交互半身构图参考">
+          <img src="./assets/item_13.webp" alt="白棚桌台道具交互半身构图参考" loading="lazy" decoding="async">
+        </button>
+      </div>
+          </div>
+          <span class="carousel-badge" aria-hidden="true">1 / 3</span>
+          <button type="button" class="carousel-nav prev" data-carousel-nav="-1" aria-label="上一张" disabled>‹</button>
+          <button type="button" class="carousel-nav next" data-carousel-nav="1" aria-label="下一张">›</button>
+          <div class="carousel-dots" aria-hidden="true"><button type="button" class="carousel-dot is-active" data-carousel-dot="0" tabindex="-1"></button><button type="button" class="carousel-dot" data-carousel-dot="1" tabindex="-1"></button><button type="button" class="carousel-dot" data-carousel-dot="2" tabindex="-1"></button></div>
+        </div>
+        <figcaption>俯拍灯位与样片 · 克洛洛（左滑看样片）</figcaption>
+      </figure>
       <div class="storycopy">
         <small>2026-11-18 · 小红书 · 克洛洛 · 白棚四灯复盘</small>
         <h2>白棚四灯与米菠萝反光板｜附画面发平避坑总结</h2>
         <div class="cos-tags"><span class="cos-tag">白棚通用</span><span class="cos-tag">四灯配反光板</span><span class="cos-tag">避坑复盘</span></div>
-        <p>左前方高位矩形柔光箱下压当主光，正面偏下加一盏低功率漫射光轻提暗部，人物身后左右两盏背景光斜打白墙光斑把主体分开，右侧立两块米菠萝按需要切白面补亮或黑面压对比。作者复盘指出：缺少面部专属高光灯或大景漫射过强时，阴影被吃掉，成片会发平。</p>
+        <p>左前方高位矩形柔光箱下压当主光，正面偏下加一盏低功率漫射光轻提暗部，身后两盏背景光斜打白墙光斑分开人物，右侧立两块米菠萝按需切白面补亮或黑面压对比。作者复盘指出：缺少面部专属高光灯或大景漫射过强时，阴影被吃掉，成片会发平。</p>
         <a href="https://www.xiaohongshu.com/explore/6afd69300000000025012399?xsec_token=ABF8nR0L728inUFfNyhF88gL73XXX0TKNj-f-n9rCTtzk=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">看原帖 ↗</a>
         <aside class="mini-memo clip-memo" aria-label="实用调整"><span class="mini-memo-label">实用调整</span>拍大景全身时先把正面漫射辅光降档或关掉，只留右侧米菠萝黑面吸光保住下颌与侧身阴影，立体度马上回来。</aside>
       </div></article>
@@ -1055,32 +1324,125 @@ dialog.lightbox-dialog::backdrop,dialog.archive-dialog::backdrop{
     <section id="sec-masters" class="master-section sec-block"><h2 class="sec-title">大师摄影作品赏析 <span class="sec-sub">提升审美与用光直觉</span></h2><div class="master-grid">
         <div class="master-card">
           <div class="master-head">
-            <h3 class="master-nameplate">Koichi｜前景花枝散景与脸部碎光斑</h3>
+            <h3 class="master-nameplate">Koichi｜前景花枝散景与时间切片感</h3>
             <span class="master-style">日系自然光 · 电影感</span>
           </div>
-          <figure class="master-frame"><button type="button" class="zoom-btn" data-zoom-btn="1" aria-label="放大查看：Koichi｜前景花枝散景与脸部碎光斑"><img src="./assets/item_10.webp" alt="Koichi｜前景花枝散景与脸部碎光斑" loading="lazy" decoding="async"></button><figcaption>作品整理 · 美学观察室（认识100位摄影师 4/100）</figcaption></figure>
+          
+      <figure class="master-frame">
+        <div class="carousel" data-carousel="1">
+          <div class="carousel-track" role="region" aria-label="Koichi｜前景花枝散景与时间切片感，可左右滑动切换">
+            
+      <div class="carousel-slide">
+        <button type="button" class="zoom-btn" data-zoom-btn="1" data-group="master-0" data-index="0" aria-label="放大查看第 1 张：Koichi 作品：前景白花散景配脸部碎日光斑">
+          <img src="./assets/item_18.webp" alt="Koichi 作品：前景白花散景配脸部碎日光斑" loading="lazy" decoding="async">
+        </button>
+      </div>
+      <div class="carousel-slide">
+        <button type="button" class="zoom-btn" data-zoom-btn="1" data-group="master-0" data-index="1" aria-label="放大查看第 2 张：Koichi 作品：海岸岩石与和服少女逆光动态浪花">
+          <img src="./assets/item_19.webp" alt="Koichi 作品：海岸岩石与和服少女逆光动态浪花" loading="lazy" decoding="async">
+        </button>
+      </div>
+      <div class="carousel-slide">
+        <button type="button" class="zoom-btn" data-zoom-btn="1" data-group="master-0" data-index="2" aria-label="放大查看第 3 张：Koichi 作品：夜空彩色花火散景前的古风剪影">
+          <img src="./assets/item_20.webp" alt="Koichi 作品：夜空彩色花火散景前的古风剪影" loading="lazy" decoding="async">
+        </button>
+      </div>
+          </div>
+          <span class="carousel-badge" aria-hidden="true">1 / 3</span>
+          <button type="button" class="carousel-nav prev" data-carousel-nav="-1" aria-label="上一张" disabled>‹</button>
+          <button type="button" class="carousel-nav next" data-carousel-nav="1" aria-label="下一张">›</button>
+          <div class="carousel-dots" aria-hidden="true"><button type="button" class="carousel-dot is-active" data-carousel-dot="0" tabindex="-1"></button><button type="button" class="carousel-dot" data-carousel-dot="1" tabindex="-1"></button><button type="button" class="carousel-dot" data-carousel-dot="2" tabindex="-1"></button></div>
+        </div>
+        <figcaption>作品整理 · 美学观察室（左滑看另外两幅）</figcaption>
+      </figure>
           <div class="master-points">
-            <p><span class="master-point-label">画面看点</span>把大朵白花凑到镜头边缘虚化成柔和前景，只让穿叶而过的几缕碎日光精准打在脸颊与单只眼睛里，眼神光和暗部肤色反差控制得极有通透感。</p>
-            <p><span class="master-point-label">Cos 借鉴</span>外景拍日系校园或和风角色时，别总追求画面一尘不染。随手拉一枝浅色花叶贴近镜头前做前景虚化，让自然斑驳光映在一侧眼角和鼻梁上，成片质感和普通糖水片马上不同。</p>
+            <p><span class="master-point-label">画面看点</span>常用大朵白花或芒草凑到镜头前做柔和前景虚化，让穿叶而过的碎日光斑、海浪飞沫或夜空花火与人物动静相映，人物常摆在三分线交点或右下角，留出大块天空和留白空间。</p>
+            <p><span class="master-point-label">Cos 借鉴</span>外景拍日系、和风或漫展夜景时，别总让主体正居中。拉一枝前景遮挡镜头一角，或利用傍晚蓝调与身后大散景光斑只勾剪影侧脸，成片立刻有故事感。</p>
           </div>
           <a href="https://www.xiaohongshu.com/explore/6a19361e000000003701d151?xsec_token=ABxhEqLlBQotgyflbeQdakGED1ygdtWjAS0AHpYglOqlk=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">看原帖赏析 ↗</a>
         </div>
         <div class="master-card">
           <div class="master-head">
-            <h3 class="master-nameplate">Thomas Alber｜单束斜射窗光的雕塑明暗</h3>
-            <span class="master-style">极简硬光 · 情绪肖像</span>
+            <h3 class="master-nameplate">Thomas Alber｜单束斜射光与复古动态虚实</h3>
+            <span class="master-style">极简硬光 · 复古胶片</span>
           </div>
-          <figure class="master-frame"><button type="button" class="zoom-btn" data-zoom-btn="1" aria-label="放大查看：Thomas Alber｜单束斜射窗光的雕塑明暗"><img src="./assets/item_11.webp" alt="Thomas Alber｜单束斜射窗光的雕塑明暗" loading="lazy" decoding="async"></button><figcaption>作品整理 · 审美提升（DAY98）</figcaption></figure>
+          
+      <figure class="master-frame">
+        <div class="carousel" data-carousel="1">
+          <div class="carousel-track" role="region" aria-label="Thomas Alber｜单束斜射光与复古动态虚实，可左右滑动切换">
+            
+      <div class="carousel-slide">
+        <button type="button" class="zoom-btn" data-zoom-btn="1" data-group="master-1" data-index="0" aria-label="放大查看第 1 张：Thomas Alber 作品：单束斜窗硬光切出侧脸与衬衫褶皱">
+          <img src="./assets/item_21.webp" alt="Thomas Alber 作品：单束斜窗硬光切出侧脸与衬衫褶皱" loading="lazy" decoding="async">
+        </button>
+      </div>
+      <div class="carousel-slide">
+        <button type="button" class="zoom-btn" data-zoom-btn="1" data-group="master-1" data-index="1" aria-label="放大查看第 2 张：Thomas Alber 作品：行驶黄车厢前的动态模糊与飘动发丝">
+          <img src="./assets/item_22.webp" alt="Thomas Alber 作品：行驶黄车厢前的动态模糊与飘动发丝" loading="lazy" decoding="async">
+        </button>
+      </div>
+      <div class="carousel-slide">
+        <button type="button" class="zoom-btn" data-zoom-btn="1" data-group="master-1" data-index="2" aria-label="放大查看第 3 张：Thomas Alber 作品：旧车窗框内的复古棕色调情绪肖像">
+          <img src="./assets/item_23.webp" alt="Thomas Alber 作品：旧车窗框内的复古棕色调情绪肖像" loading="lazy" decoding="async">
+        </button>
+      </div>
+          </div>
+          <span class="carousel-badge" aria-hidden="true">1 / 3</span>
+          <button type="button" class="carousel-nav prev" data-carousel-nav="-1" aria-label="上一张" disabled>‹</button>
+          <button type="button" class="carousel-nav next" data-carousel-nav="1" aria-label="下一张">›</button>
+          <div class="carousel-dots" aria-hidden="true"><button type="button" class="carousel-dot is-active" data-carousel-dot="0" tabindex="-1"></button><button type="button" class="carousel-dot" data-carousel-dot="1" tabindex="-1"></button><button type="button" class="carousel-dot" data-carousel-dot="2" tabindex="-1"></button></div>
+        </div>
+        <figcaption>作品整理 · 审美提升（左滑看车厢与窗框系列）</figcaption>
+      </figure>
           <div class="master-points">
-            <p><span class="master-point-label">画面看点</span>没有任何复杂道具，只靠一束斜切过窗边的硬阳光勾出手背、衬衫褶皱和侧脸线条，后墙只留半块斜光斑，其余角落全部压进浓重阴影。</p>
-            <p><span class="master-point-label">Cos 借鉴</span>在室内影棚或民宿拍正剧、悬疑或高反差情绪向角色时，不妨关掉房间吸顶灯，只留一侧斜射强光，让模特抬手轻托下颌顺着光束微仰头，极简布景反而最显高级。</p>
+            <p><span class="master-point-label">画面看点</span>擅长晨昏低角度侧光或单一硬光源在墙面和人物身上切出浓重明暗，配合焦糖棕与低饱和暗部的胶片颗粒质感；拍动态时借过站列车或风中长发制造前景与背景的动静虚实。</p>
+            <p><span class="master-point-label">Cos 借鉴</span>拍正剧、悬疑或现代复古题材角色时，关掉房间吸顶灯只留单侧硬窗光，或者让 Coser 站在火车站台/窗框旁用慢门拉出背景流光，极简道具也能压住场子。</p>
           </div>
           <a href="https://www.xiaohongshu.com/explore/682adc580000000021004407?xsec_token=ABpr1L3HlddwYnoi4dHGVERrlQ6C9HLxD76_iIqmRynJY=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">看原帖赏析 ↗</a>
+        </div>
+        <div class="master-card">
+          <div class="master-head">
+            <h3 class="master-nameplate">Hannes Caspar｜柔和窗侧光与极简情绪肖像</h3>
+            <span class="master-style">柏林自然光 · 低饱和柔暖</span>
+          </div>
+          
+      <figure class="master-frame">
+        <div class="carousel" data-carousel="1">
+          <div class="carousel-track" role="region" aria-label="Hannes Caspar｜柔和窗侧光与极简情绪肖像，可左右滑动切换">
+            
+      <div class="carousel-slide">
+        <button type="button" class="zoom-btn" data-zoom-btn="1" data-group="master-2" data-index="0" aria-label="放大查看第 1 张：Hannes Caspar 作品九宫格：树影墙面、窗纱光斑与柔暖人像">
+          <img src="./assets/item_24.webp" alt="Hannes Caspar 作品九宫格：树影墙面、窗纱光斑与柔暖人像" loading="lazy" decoding="async">
+        </button>
+      </div>
+      <div class="carousel-slide">
+        <button type="button" class="zoom-btn" data-zoom-btn="1" data-group="master-2" data-index="1" aria-label="放大查看第 2 张：Hannes Caspar 作品：暖黄色旧墙与大树影子下的双人剪影">
+          <img src="./assets/item_25.webp" alt="Hannes Caspar 作品：暖黄色旧墙与大树影子下的双人剪影" loading="lazy" decoding="async">
+        </button>
+      </div>
+      <div class="carousel-slide">
+        <button type="button" class="zoom-btn" data-zoom-btn="1" data-group="master-2" data-index="2" aria-label="放大查看第 3 张：Hannes Caspar 作品：白纱与树叶影子投射在脚踝上的光影构图">
+          <img src="./assets/item_26.webp" alt="Hannes Caspar 作品：白纱与树叶影子投射在脚踝上的光影构图" loading="lazy" decoding="async">
+        </button>
+      </div>
+          </div>
+          <span class="carousel-badge" aria-hidden="true">1 / 3</span>
+          <button type="button" class="carousel-nav prev" data-carousel-nav="-1" aria-label="上一张" disabled>‹</button>
+          <button type="button" class="carousel-nav next" data-carousel-nav="1" aria-label="下一张">›</button>
+          <div class="carousel-dots" aria-hidden="true"><button type="button" class="carousel-dot is-active" data-carousel-dot="0" tabindex="-1"></button><button type="button" class="carousel-dot" data-carousel-dot="1" tabindex="-1"></button><button type="button" class="carousel-dot" data-carousel-dot="2" tabindex="-1"></button></div>
+        </div>
+        <figcaption>审美整理 · 视觉审美笔记（1868 赞 · 左滑看大图）</figcaption>
+      </figure>
+          <div class="master-points">
+            <p><span class="master-point-label">画面看点</span>深耕自然窗光人像，偏爱柔和侧光漫射和低光圈柔焦质感，背景尽量挑白墙、素色窗帘或干净旧墙面剥离杂物，借树枝光影、剪影或对角线肢体线条把视觉重心集中到神态上。</p>
+            <p><span class="master-point-label">Cos 借鉴</span>冬天在民宿、纯色墙面或有斜阳的建筑外墙拍照时，不一定非要复杂置景；等下午斜阳把树枝或窗格影子投到素墙和人物脸上，开大光圈收进低饱和暖灰调就很耐看。</p>
+          </div>
+          <a href="https://www.xiaohongshu.com/explore/6a852dfd0000000006006664?xsec_token=ABXiMwUx6JR9DSeNTf6_x81F530iqsklnIEd4IoySVmpU=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">看原帖赏析 ↗</a>
         </div></div></section>
     <section id="sec-color" class="briefs sec-block"><h2 class="sec-title">调色后期与轻量干货</h2><p><b>蓝青冷调夜景出片思路（附参数）</b>：小红书「阡夜陌（后期版）」分享的夜景前后对照（3429 赞）：收干净背景霓虹杂色、统一压进蓝青冷夜色里，同时把人物皮肤单独提亮保留通透白皙感（原帖含详细参数）。 <a href="https://www.xiaohongshu.com/explore/69354b7d000000000d03803a?xsec_token=ABdhqYaZl2NmH0M-GLl3MpP7aK03Bu4DP8qcszAVBR_ko=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">看原帖 ↗</a></p><p><b>CG 感清透肤色与暗部冷调对照</b>：小红书「童话型夜子」整理的对比示例（1970 赞）：把原片偏黄闷的肤色拉回清亮匀净，保留暗部冷调细节和红润气色，很适合甜美系或二次元CG质感正片。 <a href="https://www.xiaohongshu.com/explore/676bca45000000001300afbb?xsec_token=ABGO_u6iXNCeUyTHknUsvSilRvHy9TaZqGP7PAx3HMSdc=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">看原帖 ↗</a></p><p><b>杂乱场照银灰低饱和救场法</b>：小红书「一块Iridium」分享（695 赞）：外景或漫展背景路人太花时，把环境杂色饱和度统一降进银灰调，只留角色主服装色与肤色，杂乱场照也能立刻清爽。 <a href="https://www.xiaohongshu.com/explore/6aeda8a3000000002b024bf4?xsec_token=ABCjT4obtztlDhv47xHOA4_Y34NOBiGFcn16r6tyF5ro0=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">看原帖 ↗</a></p><p><b>青灰低饱和科幻室内调色参考</b>：小红书「小卷卷卷卷鱼」的灰调对比（107 赞）：附带 1/100、F4.0、ISO1600 实拍原图与调色成品对比，适合赛博、机械和冷光影棚题材。 <a href="https://www.xiaohongshu.com/explore/6a94456e000000000a00ae46?xsec_token=ABm7M3KNUVtZILaYHBngx6dy_q9rveuv8N-a4V6a5PMAs=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">看原帖 ↗</a></p><div class="brief-item has-note"><p><b>摆姿容易僵硬的新手自查细节</b>：抖音「霜溪冷」总结（13906 赞）：拍照前两分钟快速顺一遍下巴微收、双肩前后错开、手指自然微曲这几个小调整，能直接少拍很多站桩废片。 <a href="https://www.douyin.com/video/7670534831579352694" target="_blank" rel="noopener noreferrer">看原帖 ↗</a></p><aside class="mini-memo clip-memo" aria-label="随身口诀"><span class="mini-memo-label">随身口诀</span>想不到新动作时记住六个字：错肩、侧身、手有物。哪怕拿个包带或扯一下衣角都比干站自然得多。</aside></div></section>
 
     <footer class="sheet-footer">
-      <span>点击图片可全屏放大 · 点左下角往期可切历史整理</span>
+      <span>点击图片可全屏放大 · 带页码图片框支持左滑切图 · 点左下角往期可切历史整理</span>
       <span>西安 · 2026-12-11</span>
     </footer>
   </section>
@@ -1089,7 +1451,10 @@ dialog.lightbox-dialog::backdrop,dialog.archive-dialog::backdrop{
 <dialog class="lightbox-dialog" id="lightbox" aria-label="大图预览">
   <div class="lightbox-wrap">
     <button type="button" class="lightbox-close" id="lightboxClose" aria-label="关闭">×</button>
+    <span class="lightbox-counter" id="lightboxCounter" hidden></span>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="上一张" hidden>‹</button>
     <img class="lightbox-img" id="lightboxImg" alt="">
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="下一张" hidden>›</button>
   </div>
 </dialog>
 
@@ -1098,24 +1463,112 @@ dialog.lightbox-dialog::backdrop,dialog.archive-dialog::backdrop{
     <button type="button" class="modal-close" id="archiveClose" aria-label="关闭">×</button>
     <h3>绫语外拍签 · 往期合集</h3>
     <ul class="archive-list" id="archiveList">
-      <li><a class="archive-link" href="./"><b>2026-12-11</b> · 绫语外拍签 · 西安试刊 v2<br><span class="archive-title">西安冬日外拍与 Cosplay 摄影参考（同季机位 / 四套布光 / 动作 / 大师）</span></a></li>
+      <li><a class="archive-link" href="./"><b>2026-12-11</b> · 绫语外拍签 · 西安试刊 v3<br><span class="archive-title">西安冬日外拍与 Cosplay 摄影参考（同季实拍 / 四套布光 / 三位大师 / 多图左滑）</span></a></li>
     </ul>
   </div>
 </dialog>
 
 <script>
 (() => {
+  // Inline multi-image carousel sync (native scroll-snap + badge/dot/arrow sync)
+  function syncCarousel(box) {
+    const track = box.querySelector('.carousel-track');
+    const badge = box.querySelector('.carousel-badge');
+    const prevBtn = box.querySelector('.carousel-nav.prev');
+    const nextBtn = box.querySelector('.carousel-nav.next');
+    const dots = [...box.querySelectorAll('.carousel-dot')];
+    const total = dots.length || box.querySelectorAll('.carousel-slide').length;
+    if (!track || total <= 1) return;
+    const w = Math.max(1, track.clientWidth);
+    const idx = Math.max(0, Math.min(total - 1, Math.round(track.scrollLeft / w)));
+    if (badge) badge.textContent = String(idx + 1) + ' / ' + String(total);
+    dots.forEach((d, i) => d.classList.toggle('is-active', i === idx));
+    if (prevBtn) prevBtn.disabled = idx <= 0;
+    if (nextBtn) nextBtn.disabled = idx >= total - 1;
+  }
+
+  for (const box of document.querySelectorAll('.carousel[data-carousel="1"]')) {
+    const track = box.querySelector('.carousel-track');
+    if (!track) continue;
+    let raf = 0;
+    let pendingIdx = null;
+    let pendingTimer = 0;
+    const totalSlides = box.querySelectorAll('.carousel-slide').length;
+    function setTarget(targetIdx) {
+      const clamped = Math.max(0, Math.min(totalSlides - 1, targetIdx));
+      pendingIdx = clamped;
+      clearTimeout(pendingTimer);
+      pendingTimer = setTimeout(() => {
+        pendingIdx = null;
+        syncCarousel(box);
+      }, 480);
+      track.scrollTo({ left: clamped * Math.max(1, track.clientWidth), behavior: 'smooth' });
+    }
+    track.addEventListener('scroll', () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        syncCarousel(box);
+      });
+    }, { passive: true });
+    track.addEventListener('scrollend', () => {
+      pendingIdx = null;
+      clearTimeout(pendingTimer);
+      syncCarousel(box);
+    }, { passive: true });
+    box.addEventListener('click', e => {
+      const nav = e.target.closest('[data-carousel-nav]');
+      if (nav) {
+        const w = Math.max(1, track.clientWidth);
+        const cur = pendingIdx !== null ? pendingIdx : Math.round(track.scrollLeft / w);
+        const delta = Number(nav.dataset.carouselNav || 0);
+        setTarget(cur + delta);
+        return;
+      }
+      const dot = e.target.closest('[data-carousel-dot]');
+      if (dot) {
+        setTarget(Number(dot.dataset.carouselDot || 0));
+      }
+    });
+  }
+  window.addEventListener('resize', () => {
+    for (const box of document.querySelectorAll('.carousel[data-carousel="1"]')) syncCarousel(box);
+  }, { passive: true });
+
+  // Multi-slide Lightbox (keyboard arrows + single-finger touch swipe + unified close focus)
   const lb = document.getElementById('lightbox');
   const lbImg = document.getElementById('lightboxImg');
   const lbClose = document.getElementById('lightboxClose');
+  const lbPrev = document.getElementById('lightboxPrev');
+  const lbNext = document.getElementById('lightboxNext');
+  const lbCounter = document.getElementById('lightboxCounter');
   let lastTrigger = null;
+  let lbSlides = [];
+  let lbIndex = 0;
+
+  function showSlide(idx) {
+    if (!lbSlides.length) return;
+    lbIndex = Math.max(0, Math.min(lbSlides.length - 1, idx));
+    const item = lbSlides[lbIndex];
+    lbImg.src = item.src;
+    lbImg.alt = item.alt;
+    const multi = lbSlides.length > 1;
+    if (lbCounter) {
+      lbCounter.hidden = !multi;
+      lbCounter.textContent = String(lbIndex + 1) + ' / ' + String(lbSlides.length);
+    }
+    if (lbPrev) {
+      lbPrev.hidden = !multi;
+      lbPrev.disabled = lbIndex <= 0;
+    }
+    if (lbNext) {
+      lbNext.hidden = !multi;
+      lbNext.disabled = lbIndex >= lbSlides.length - 1;
+    }
+  }
 
   function closeLightbox() {
     if (lb?.open) lb.close();
-    lbImg?.removeAttribute('src');
-    lbImg?.setAttribute('alt', '');
-    lastTrigger?.focus?.();
-    lastTrigger = null;
   }
 
   document.addEventListener('click', e => {
@@ -1124,20 +1577,75 @@ dialog.lightbox-dialog::backdrop,dialog.archive-dialog::backdrop{
       const img = btn.querySelector('img');
       if (!img) return;
       lastTrigger = btn;
-      lbImg.src = img.currentSrc || img.src;
-      lbImg.alt = img.alt || '';
+      const group = btn.dataset.group;
+      if (group) {
+        const groupBtns = [...document.querySelectorAll('button[data-zoom-btn="1"][data-group]')].filter(b => b.dataset.group === group);
+        lbSlides = groupBtns.map(b => {
+          const im = b.querySelector('img');
+          return { src: im?.currentSrc || im?.src || '', alt: im?.alt || '' };
+        }).filter(s => s.src);
+        showSlide(Number(btn.dataset.index || 0));
+      } else {
+        lbSlides = [{ src: img.currentSrc || img.src, alt: img.alt || '' }];
+        showSlide(0);
+      }
       lb.showModal();
       lbClose?.focus();
       return;
     }
+    if (e.target === lbPrev) { showSlide(lbIndex - 1); return; }
+    if (e.target === lbNext) { showSlide(lbIndex + 1); return; }
     if (e.target === lb || e.target === lbClose) {
       closeLightbox();
     }
   });
-  lb?.addEventListener('cancel', () => {
+
+  lb?.addEventListener('keydown', e => {
+    if (!lb.open) return;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); showSlide(lbIndex - 1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); showSlide(lbIndex + 1); }
+  });
+
+  let activeTouchId = null;
+  let touchStartX = 0;
+  let touchStartY = 0;
+  lb?.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1) {
+      activeTouchId = null;
+      return;
+    }
+    const t = e.changedTouches?.[0];
+    if (!t) return;
+    activeTouchId = t.identifier;
+    touchStartX = t.clientX;
+    touchStartY = t.clientY;
+  }, { passive: true });
+  lb?.addEventListener('touchcancel', () => {
+    activeTouchId = null;
+  }, { passive: true });
+  lb?.addEventListener('touchend', e => {
+    if (activeTouchId === null || lbSlides.length <= 1) {
+      activeTouchId = null;
+      return;
+    }
+    const t = [...(e.changedTouches || [])].find(pt => pt.identifier === activeTouchId);
+    activeTouchId = null;
+    if (!t) return;
+    const dx = t.clientX - touchStartX;
+    const dy = t.clientY - touchStartY;
+    if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      showSlide(dx < 0 ? lbIndex + 1 : lbIndex - 1);
+    }
+  }, { passive: true });
+
+  lb?.addEventListener('close', () => {
+    activeTouchId = null;
     lbImg?.removeAttribute('src');
-    lastTrigger?.focus?.();
+    lbImg?.setAttribute('alt', '');
+    lbSlides = [];
+    const target = lastTrigger;
     lastTrigger = null;
+    target?.focus?.();
   });
 
   const modal = document.getElementById('archiveModal');
@@ -1156,7 +1664,8 @@ dialog.lightbox-dialog::backdrop,dialog.archive-dialog::backdrop{
             const a = document.createElement('a');
             a.className = 'archive-link';
             const rawHref = String(it.url || './');
-            a.href = (rawHref.startsWith('./') || rawHref.startsWith('/') || /^https?:\/\//i.test(rawHref)) && !rawHref.includes('..') ? rawHref : './';
+            const cleanHref = !rawHref.startsWith('//') && !rawHref.includes('\\') && !rawHref.includes('..') && !/%2e/i.test(rawHref) && !/[\s"'<>]/.test(rawHref) && (rawHref.startsWith('./') || /^https?:\/\//i.test(rawHref)) ? rawHref : './';
+            a.href = cleanHref;
             const b = document.createElement('b');
             b.textContent = String(it.date || '');
             a.appendChild(b);
