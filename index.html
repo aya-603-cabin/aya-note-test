@@ -32,15 +32,27 @@
   --note-print:url("./assets/note-print.webp");
   --clip-print:url("./assets/clip-print.webp");
   --portrait:url("./assets/hero.webp");
+  --portrait-blur:url("./assets/hero-blur.webp");
 }
 
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;background:#ebe7f2}
 html,body{margin:0;padding:0;min-height:100%;width:100%;overflow-x:clip}
 body{
   color:var(--ink);
-  background:var(--backdrop-bg);
+  background:transparent;
   font-family:var(--sans);
+}
+
+.ambient-bg{
+  position:fixed;
+  inset:0;
+  z-index:-3;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 18% 12%,rgba(255,248,236,.34),transparent 55%),
+    linear-gradient(180deg,rgba(246,242,250,.28),rgba(236,240,248,.42)),
+    var(--portrait-blur) center / cover no-repeat;
 }
 
 body::before{
@@ -49,8 +61,8 @@ body::before{
   inset:0;
   z-index:-2;
   background:var(--portrait) 0% center / auto 100% no-repeat;
-  -webkit-mask-image:linear-gradient(90deg,#000 72%,transparent 96%);
-  mask-image:linear-gradient(90deg,#000 72%,transparent 96%);
+  -webkit-mask-image:linear-gradient(90deg,#000 68%,transparent 94%);
+  mask-image:linear-gradient(90deg,#000 68%,transparent 94%);
 }
 
 body::after{
@@ -67,6 +79,8 @@ body::after{
 }
 
 main{
+  position:relative;
+  z-index:1;
   width:min(47%,700px);
   margin-left:auto;
   margin-right:clamp(20px,2.8vw,48px);
@@ -826,7 +840,7 @@ dialog.lightbox-dialog::backdrop,dialog.archive-dialog::backdrop{
     width:100%;
     max-width:680px;
     margin:-22px auto 0;
-    padding:0 12px 44px;
+    padding:0 8px 44px;
     position:relative;
     z-index:2;
   }
@@ -904,6 +918,7 @@ dialog.lightbox-dialog::backdrop,dialog.archive-dialog::backdrop{
 </style>
 </head>
 <body>
+<div class="ambient-bg" aria-hidden="true"></div>
 <div class="hero-banner">
   <button type="button" class="zoom-btn" style="height:100%" data-zoom-btn="1" aria-label="放大查看顶部插画">
     <img src="./assets/hero.webp" alt="冬日西安红墙银杏庭院里拿着相机的猫耳少女插画">
@@ -915,13 +930,13 @@ dialog.lightbox-dialog::backdrop,dialog.archive-dialog::backdrop{
     <section class="note-sheet" aria-label="绫语外拍签">
       <div class="dateline">
         <time>2026.12.11</time>
-        <span class="edition-pill"><span class="star">✦</span>绫语外拍签 · 西安 Cosplay 试刊</span>
+        <span class="edition-pill"><span class="star">✦</span>绫语外拍签 · 西安 Cosplay 试刊 v2</span>
         <button type="button" class="archive-btn" id="openArchiveBtn">往期合集 (1)</button>
       </div>
       <h1>西安冬日外拍与 Cosplay 摄影参考</h1>
-      <div class="hand"><p>这是第一版面向小圈子的 Cosplay 外拍参考试刊。十二月中旬的西安下午阳光斜得早，树影拉长后在红墙、水杉林和废弃工业区拍逆光都很有戏。</p><p>本期从本周小红书和抖音里挑了 5 组好上手的动作参考、3 处西安同城外景机位、2 套能直接照搬的布光图解，另外新加了大师光影赏析和几条前期调色思路，出门前按顶部的快捷标签翻着看就行。</p></div>
+      <div class="hand"><p>第二版试刊按大家更常翻用的顺序收紧了篇幅：动作参考缩成「一组九宫格模板 + 一组站台廊桥实拍」，出外景前扫一眼就能直接照着摆。</p><p>西安外景全部换成今年十一月同季发布的实地攻略，带着具体机位、实拍样例和灯具或光线时段；构图与布光栏也加到了四套完整图解，出门前点顶部快捷标签直接跳过去看就行。</p></div>
       <div class="sign-row">
-        <aside class="mini-memo" aria-label="绫插一嘴"><span class="mini-memo-label">绫插一嘴</span>冬天两点半到四点半太阳斜射最出片，外景尽量两点前到场找好角度；页面里所有图片点一下都能放大看清细节，右下角点链接可以直接跳回原帖。</aside>
+        <aside class="mini-memo" aria-label="绫插一嘴"><span class="mini-memo-label">绫插一嘴</span>十二月中旬西安太阳斜得早，室外景建议两点到四点半前拍完，天擦黑再转进楼梯间、地下酒窖或暖灯木屋补夜拍；页面里每张图点开都能放大看清灯位文字。</aside>
         <div class="signature-block">
           <span class="stamp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="7.2" cy="8.2" rx="1.7" ry="2.2" transform="rotate(-14 7.2 8.2)"/><ellipse cx="11.2" cy="6.4" rx="1.6" ry="2.2"/><ellipse cx="15.3" cy="7.5" rx="1.7" ry="2.2" transform="rotate(14 15.3 7.5)"/><ellipse cx="18.1" cy="11.2" rx="1.5" ry="2" transform="rotate(24 18.1 11.2)"/><path d="M12.2 11.1c-3.1 0-5.4 2.4-5.4 5 0 1.8 1.3 3 3.1 3 .9 0 1.5-.3 2.3-.3s1.4.3 2.3.3c1.8 0 3.1-1.2 3.1-3 0-2.6-2.3-5-5.4-5z"/></svg><span>绫整理</span></span>
         </div>
@@ -933,7 +948,7 @@ dialog.lightbox-dialog::backdrop,dialog.archive-dialog::backdrop{
     <div class="clippings-head">
       <div class="label">本周外拍剪报与动作库</div>
     </div>
-    <p class="scope">取材范围：小红书与抖音公开实拍参考（2026-12-11 试刊抓取）。涵盖西安同城外景、Cos 动作摆拍、多灯位布光图解、摄影大师光影赏析与后期调色思路。</p>
+    <p class="scope">取材范围：小红书与抖音公开实拍参考（2026-12-11 二版整理）。同季西安外景均为 2026 年 11 月实发攻略，附机位路线、布光拆解与原帖直达链接。</p>
     <nav class="jump-nav" aria-label="栏目快速跳转">
       <a class="jump-pill" href="#sec-poses">动作姿势</a>
       <a class="jump-pill" href="#sec-locations">西安外景</a>
@@ -946,96 +961,57 @@ dialog.lightbox-dialog::backdrop,dialog.archive-dialog::backdrop{
         <div class="polaroid">
           <figure>
             <button type="button" class="zoom-btn" data-zoom-btn="1" aria-label="放大查看：黄黑古风服装角色在白墙黑瓦庭院里的九宫格动作示例图">
-              <img src="./assets/item_06.webp" alt="黄黑古风服装角色在白墙黑瓦庭院里的九宫格动作示例图" loading="lazy" decoding="async">
+              <img src="./assets/item_08.webp" alt="黄黑古风服装角色在白墙黑瓦庭院里的九宫格动作示例图" loading="lazy" decoding="async">
             </button>
             <figcaption>抖音 · 泡泡oO</figcaption>
           </figure>
           <div class="print-note">
-            <div class="cos-tags"><span class="cos-tag">古风 / 庭院</span><span class="cos-tag">九宫格模板</span></div>
-            <p>带动作批注的九宫格摆姿：席地托颌、交臂蹲坐、跪姿展掌、盘坐托腮到倚柱抬臂都有示例，坐姿把小腿斜向前伸更显比例。</p>
+            <div class="cos-tags"><span class="cos-tag">九宫格动作模板</span><span class="cos-tag">古风 / 庭院</span></div>
+            <p>带文字批注的九宫格摆姿：席地托颌、交臂蹲坐、跪姿展掌、盘坐托腮到倚柱抬臂都标得很清楚，坐姿把小腿斜向前伸更显腿长比例。</p>
             <a href="https://www.douyin.com/note/7698235529766320634" target="_blank" rel="noopener noreferrer">看原帖 ↗</a>
           </div>
         </div>
         <div class="polaroid">
           <figure>
-            <button type="button" class="zoom-btn" data-zoom-btn="1" aria-label="放大查看：女仆装角色在纯白影棚里的九宫格甜美动作参考">
-              <img src="./assets/item_07.webp" alt="女仆装角色在纯白影棚里的九宫格甜美动作参考" loading="lazy" decoding="async">
-            </button>
-            <figcaption>小红书 · sakana</figcaption>
-          </figure>
-          <div class="print-note">
-            <div class="cos-tags"><span class="cos-tag">白棚 / 甜美</span><span class="cos-tag">全身到半身</span></div>
-            <p>同一套萌系服在白棚里连拍九组动作：肘部抬起拉开肩颈空隙、拎裙角微斜身、双手合抱和轻跃定格，照着顺序拍不容易卡壳。</p>
-            <a href="https://www.xiaohongshu.com/explore/6acb66990000000018006911?xsec_token=ABONSuRvUcgnGKtfZgaYggT-JVk2gVjmOERpPsVyQLgIk=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">看原帖 ↗</a>
-          </div>
-        </div>
-        <div class="polaroid">
-          <figure>
             <button type="button" class="zoom-btn" data-zoom-btn="1" aria-label="放大查看：红发制服角色在日光斜射的站台廊桥里的三格电影感机位">
-              <img src="./assets/item_08.webp" alt="红发制服角色在日光斜射的站台廊桥里的三格电影感机位" loading="lazy" decoding="async">
+              <img src="./assets/item_09.webp" alt="红发制服角色在日光斜射的站台廊桥里的三格电影感机位" loading="lazy" decoding="async">
             </button>
             <figcaption>小红书 · 按时吃饭不熬夜</figcaption>
           </figure>
           <div class="print-note">
-            <div class="cos-tags"><span class="cos-tag">现代 / 街拍感</span><span class="cos-tag">廊桥站台</span></div>
-            <p>天桥与站台通道三连构图：斜靠栏杆让视线沿扶手延伸、逆光回头带出长发轮廓光，再补一张靠柱单脚屈膝全身拉长腿线。</p>
+            <div class="cos-tags"><span class="cos-tag">站台廊桥实拍</span><span class="cos-tag">现代 / 电影感</span></div>
+            <p>天桥与站台通道三连取景：斜靠栏杆让视线沿扶手延伸、逆光回头带出长发轮廓光，再补一张靠柱单脚屈膝全身图，很适合西安天桥或地铁高架通道复刻。</p>
             <a href="https://www.xiaohongshu.com/explore/6a9cf47a0000000012002544?xsec_token=ABxWF_rKXw-SV9lxFlBMwYvSGBYmntIzgNSVM4yrfgLl4=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">看原帖 ↗</a>
-          </div>
-        </div>
-        <div class="polaroid">
-          <figure>
-            <button type="button" class="zoom-btn" data-zoom-btn="1" aria-label="放大查看：银发黑披风角色手持红色光影道具的暗调半身特写">
-              <img src="./assets/item_09.webp" alt="银发黑披风角色手持红色光影道具的暗调半身特写" loading="lazy" decoding="async">
-            </button>
-            <figcaption>小红书 · 晴雨表</figcaption>
-          </figure>
-          <div class="print-note">
-            <div class="cos-tags"><span class="cos-tag">暗调 / 道具光</span><span class="cos-tag">半身氛围</span></div>
-            <p>暗调披风与白发角色参考：在胸前加一团暖红微光同时照亮掌心和下颌，头顶后侧加一盏硬轮廓光把发丝与漆皮披风切出来。</p>
-            <a href="https://www.xiaohongshu.com/explore/6b0954a3000000001802a85d?xsec_token=ABprrmHv6_pwDb1XnWH64x-6WL1-uCESWge9-1zjMUs40=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">看原帖 ↗</a>
-          </div>
-        </div>
-        <div class="polaroid">
-          <figure>
-            <button type="button" class="zoom-btn" data-zoom-btn="1" aria-label="放大查看：粉发恶魔耳角色手持红酒杯与苹果的九宫格动作图">
-              <img src="./assets/item_10.webp" alt="粉发恶魔耳角色手持红酒杯与苹果的九宫格动作图" loading="lazy" decoding="async">
-            </button>
-            <figcaption>小红书 · 枭苒ovo</figcaption>
-          </figure>
-          <div class="print-note">
-            <div class="cos-tags"><span class="cos-tag">暗黑 / 哥特</span><span class="cos-tag">手持道具</span></div>
-            <p>红黑撞色摄影棚的九宫格姿势：坐高脚凳斜伸小腿、高举酒杯或玫瑰花、或者把道具贴近镜头制造前虚后实的压迫感。</p>
-            <a href="https://www.xiaohongshu.com/explore/6aaed5040000000029016d61?xsec_token=ABU3rKaHEmDP3bAmzMTS7sNliE9Zwbwiaj_8PFrzOhcgc=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">看原帖 ↗</a>
           </div>
         </div></div></section>
 
     <section id="sec-locations" class="sec-block">
       <h2 class="sec-title" style="margin-top:22px">西安 Cos 外景机位 <span class="sec-sub">踩点与出片参考</span></h2>
-      <article class="lead pictured has-note"><figure><button type="button" class="zoom-btn" data-zoom-btn="1" aria-label="放大查看：兴庆宫 × 汉长安城遗址 × 浐灞湿地外景路线"><img src="./assets/item_01.webp" alt="兴庆宫 × 汉长安城遗址 × 浐灞湿地外景路线" loading="lazy" decoding="async"></button><figcaption>实拍合集 · 砚书的信（西安外景）</figcaption></figure>
+      <article class="lead pictured has-note"><figure><button type="button" class="zoom-btn" data-zoom-btn="1" aria-label="放大查看：正和医院家属院楼梯间｜两闪一常亮夜拍机位"><img src="./assets/item_01.webp" alt="正和医院家属院楼梯间｜两闪一常亮夜拍机位" loading="lazy" decoding="async"></button><figcaption>实拍与地图标点 · Rain．（第五期）</figcaption></figure>
       <div class="storycopy">
-        <small>小红书 · 砚书的信 · 西安市区串联</small>
-        <h2>兴庆宫 × 汉长安城遗址 × 浐灞湿地外景路线</h2>
-        <div class="cos-tags"><span class="cos-tag">欧风 / 西幻</span><span class="cos-tag">林间奇幻</span><span class="cos-tag">夜景氛围</span></div>
-        <p>一篇收齐了西安几大常拍公园的具体点位：兴庆宫的五龙坛与花萼相辉楼右侧水杉林、汉长安城遗址公园的椒房殿与 43 号遗址、浐灞湿地公园果园及雪景，还有世博园意大利台地园，同时附了秦二世遗址公园银杏与漕渠驿芦苇的点位参考。</p>
-        <a href="https://www.xiaohongshu.com/explore/6a9d0d4a000000002b01f32a?xsec_token=ABQDv2PM0cdccJrB0W0mk23uT2MKEJFDeNF-V_cNYZfHk=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">看原帖 ↗</a>
-        <aside class="mini-memo clip-memo" aria-label="绫插一嘴"><span class="mini-memo-label">绫插一嘴</span>水杉林和草坪区域用中长焦压缩树干纵深感效果很好；傍晚留到天微黑，地上放一盏暖色马灯或小棒灯就能顺手多拍一组夜戏。</aside>
+        <small>2026-11-23 · 抖音 · Rain． · 西影路附近</small>
+        <h2>正和医院家属院楼梯间｜两闪一常亮夜拍机位</h2>
+        <div class="cos-tags"><span class="cos-tag">暗调楼梯</span><span class="cos-tag">两闪一常亮</span><span class="cos-tag">避风室内</span></div>
+        <p>今年十一月下旬刚整理出的西安同城实拍点位，原图上半部分直接给出楼梯拐角机位与绿色环境光效，下半部分附带「陕西正和医院住院部家属院」地图定位。拍摄器材明确记录为相机 A7R5 配两盏闪光灯加一盏常亮灯，深色墙面与铁栏杆冬天避风好拍，适合机能、赛博或悬疑向角色。</p>
+        <a href="https://www.douyin.com/note/7711206082785373605" target="_blank" rel="noopener noreferrer">看原帖 ↗</a>
+        <aside class="mini-memo clip-memo" aria-label="布光提示"><span class="mini-memo-label">布光提示</span>楼梯间纵深窄、反光强，一盏闪灯装色纸打墙面营造氛围底色，一盏小常亮正面偏侧补脸，另一盏从上层台阶斜向下勾轮廓就够。</aside>
       </div></article>
-      <article class="story pictured has-note"><figure><button type="button" class="zoom-btn" data-zoom-btn="1" aria-label="放大查看：西安铁路机车公园｜灰砖老厂房与铁轨废墟"><img src="./assets/item_02.webp" alt="西安铁路机车公园｜灰砖老厂房与铁轨废墟" loading="lazy" decoding="async"></button><figcaption>实地踩点 · momo</figcaption></figure>
+      <article class="story pictured has-note"><figure><button type="button" class="zoom-btn" data-zoom-btn="1" aria-label="放大查看：张裕瑞那城堡酒庄｜石砌回廊与地下酒窖冬拍"><img src="./assets/item_02.webp" alt="张裕瑞那城堡酒庄｜石砌回廊与地下酒窖冬拍" loading="lazy" decoding="async"></button><figcaption>实地机位合集 · 111（2026-11）</figcaption></figure>
       <div class="storycopy">
-        <small>小红书 · momo · 半坡地铁站 B 口</small>
-        <h2>西安铁路机车公园｜灰砖老厂房与铁轨废墟</h2>
-        <div class="cos-tags"><span class="cos-tag">工业废土</span><span class="cos-tag">冷调机能</span><span class="cos-tag">末世题材</span></div>
-        <p>大面积灰砖墙面、斑驳水泥立柱和架空钢架管道，非常贴合废土、机械、谍战或高冷系角色。交通省心，地铁坐到半坡站 B 口（西南口）出来步行约 140 米即到。</p>
-        <a href="https://www.xiaohongshu.com/explore/6825a2da000000002202f63c?xsec_token=ABs3-MFWb_4Jc_Y0Ws6riI64poustTeXgGhyRyF7DKFjE=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">看原帖 ↗</a>
-        <aside class="mini-memo clip-memo" aria-label="安全提醒"><span class="mini-memo-label">安全提醒</span>原帖提醒那边部分铁轨仍有火车在运行，靠近轨道取景时务必留人留意前后车况，不要为了抢机位停在轨道中间。</aside>
-      </div></article><article class="story pictured has-note"><figure><button type="button" class="zoom-btn" data-zoom-btn="1" aria-label="放大查看：陕不列颠公园｜开阔草坪与独立长椅机位"><img src="./assets/item_03.webp" alt="陕不列颠公园｜开阔草坪与独立长椅机位" loading="lazy" decoding="async"></button><figcaption>实拍与地图标点 · Rain．</figcaption></figure>
+        <small>2026-11-16 · 小红书 · 111 · 咸阳/西安 1h 车程</small>
+        <h2>张裕瑞那城堡酒庄｜石砌回廊与地下酒窖冬拍</h2>
+        <div class="cos-tags"><span class="cos-tag">欧式西幻</span><span class="cos-tag">地下酒窖避风</span><span class="cos-tag">16-18点夕阳</span></div>
+        <p>十一月中旬刚出炉的四分区踩点攻略：室外有喷泉雕塑广场、城堡石砌回廊与塔楼、外围草坪，室内还有地下酒窖橡木桶长廊。大裙摆、披风和铠甲系角色很贴合，原帖建议 16:00 到 18:00 拍柔和夕阳，冬天太阳下得快，室外部分提前到 15:15–16:30 拍完正好转进地下酒窖拍暗调灯光。</p>
+        <a href="https://www.xiaohongshu.com/explore/6afa91b1000000002c00c993?xsec_token=ABUxMAw_4CH0IEgb2ssapc8hdTNl8lHMzL_YiTW2spexM=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">看原帖 ↗</a>
+        <aside class="mini-memo clip-memo" aria-label="转场建议"><span class="mini-memo-label">转场建议</span>地下酒窖通道较暗但完全不吹风，带一盏手持棒灯或小型柔光球就能在橡木桶走廊里直接补拍冷暖撞色特写。</aside>
+      </div></article><article class="story pictured has-note"><figure><button type="button" class="zoom-btn" data-zoom-btn="1" aria-label="放大查看：浐灞九溪雨林部落｜冬日飘雪木屋与壁炉暖光"><img src="./assets/item_03.webp" alt="浐灞九溪雨林部落｜冬日飘雪木屋与壁炉暖光" loading="lazy" decoding="async"></button><figcaption>冬季实拍踩点 · 李七安的旅行手账（2026-11）</figcaption></figure>
       <div class="storycopy">
-        <small>抖音 · Rain． · 汉长安城西北</small>
-        <h2>陕不列颠公园｜开阔草坪与独立长椅机位</h2>
-        <div class="cos-tags"><span class="cos-tag">英伦 / 阴天</span><span class="cos-tag">日常剧情</span><span class="cos-tag">背影构图</span></div>
-        <p>地图直接搜「陕不列颠公园」，紧邻汉长安城遗址公园粉黛花海和未央宫椒房殿遗址。整片草坪中间有一张孤立的木长椅与碎石小径，阴天或薄雾天拍制服与英伦角色自带清冷孤寂气氛。</p>
-        <a href="https://www.douyin.com/note/7700823314713273274" target="_blank" rel="noopener noreferrer">看原帖 ↗</a>
-        <aside class="mini-memo clip-memo" aria-label="入园提示"><span class="mini-memo-label">入园提示</span>想把粉黛/草坪和长椅连在一起拍的话，从北门进去离机位最近，开阔草坪和长椅主要集中在公园中段。</aside>
+        <small>2026-11-24 · 小红书 · 李七安的旅行手账 · 浐灞湿地西南门</small>
+        <h2>浐灞九溪雨林部落｜冬日飘雪木屋与壁炉暖光</h2>
+        <div class="cos-tags"><span class="cos-tag">整点飘雪</span><span class="cos-tag">木屋暖灯</span><span class="cos-tag">独立空调取暖</span></div>
+        <p>导航「国家浐灞湿地公园西南门」直达，十一月底实测的四处冬日机位：泰式茅草木屋暖灯、积雪松树、林间溪流和壁炉火光区。下午 15:00 到 17:00 自然光柔和不刺眼，17:00、18:00、19:00、20:00 整点人工飘雪配暖黄灯串很出片；园内带空调的独立木屋还能顺便换装取暖（门票 69 元，园内用餐可免票）。</p>
+        <a href="https://www.xiaohongshu.com/explore/6b059ea5000000002a02f9fe?xsec_token=ABb_DZ2t033FlfI-GMOvjx-2SYvJ5AoNCcA-MIcVyRjoE=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">看原帖 ↗</a>
+        <aside class="mini-memo clip-memo" aria-label="灯光参考"><span class="mini-memo-label">灯光参考</span>傍晚亮串灯后，快门别压太低，顺着木屋檐下的暖光给面部补一点微弱暖调常亮光，逆雪飘过镜头前会有好看的暖色光斑。</aside>
       </div></article>
     </section>
 
@@ -1043,7 +1019,7 @@ dialog.lightbox-dialog::backdrop,dialog.archive-dialog::backdrop{
       <h2 class="sec-title" style="margin-top:22px">构图与布光拆解 <span class="sec-sub">外景与暗调实战</span></h2>
       <article class="story pictured has-note"><figure><button type="button" class="zoom-btn" data-zoom-btn="1" aria-label="放大查看：古风室内五灯位实拍｜窗光感与面部均匀兼顾"><img src="./assets/item_04.webp" alt="古风室内五灯位实拍｜窗光感与面部均匀兼顾" loading="lazy" decoding="async"></button><figcaption>成片与灯位图 · 超级飞行员丸子</figcaption></figure>
       <div class="storycopy">
-        <small>小红书 · 超级飞行员丸子 · 室内多灯图解</small>
+        <small>小红书 · 超级飞行员丸子 · 室内五灯图解</small>
         <h2>古风室内五灯位实拍｜窗光感与面部均匀兼顾</h2>
         <div class="cos-tags"><span class="cos-tag">古风 / 棚拍</span><span class="cos-tag">五灯图解</span><span class="cos-tag">暖调斜光</span></div>
         <p>图上把五盏灯的位置和作用标得很直白：高处 150W 配菲涅尔打主轮廓与头光、200xs 加 90 柔光箱从侧前方打平人脸阴影、地面 4300K 条灯补亮前景与腿部免得发黑，再用 150W 成像灯往背景墙打窗影与暖色环境光。</p>
@@ -1057,6 +1033,22 @@ dialog.lightbox-dialog::backdrop,dialog.archive-dialog::backdrop{
         <p>样片参数为 24mm、F2.8、1/125s、ISO125。把主光（AD200）架在台阶上方高处顺着扶手往下斜打，机位旁边再放一盏小体积 CX100 常亮辅光近距离补出面部和腿部细节，整条楼梯的明暗节奏立刻清楚。</p>
         <a href="https://www.xiaohongshu.com/explore/6aaabc9d000000000d0271f5?xsec_token=ABDz26L_G_rzFMxb1RTK69DGVTt4ySOsomYf46fRfrBdM=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">看原帖 ↗</a>
         <aside class="mini-memo clip-memo" aria-label="绫插一嘴"><span class="mini-memo-label">绫插一嘴</span>晚上在户外台阶拍暗调特别容易被路灯干扰，把相机快门或光圈收暗半档，只让主光扫亮角色身边一两级台阶，废背景自然就隐掉了。</aside>
+      </div></article><article class="story pictured has-note"><figure><button type="button" class="zoom-btn" data-zoom-btn="1" aria-label="放大查看：暗调正片三灯布光｜成像聚光搭配藏底冷副光"><img src="./assets/item_06.webp" alt="暗调正片三灯布光｜成像聚光搭配藏底冷副光" loading="lazy" decoding="async"></button><figcaption>成片与设备色温图 · 冰冰红茶</figcaption></figure>
+      <div class="storycopy">
+        <small>小红书 · 冰冰红茶 · 暗调三灯投影</small>
+        <h2>暗调正片三灯布光｜成像聚光搭配藏底冷副光</h2>
+        <div class="cos-tags"><span class="cos-tag">暗调剧情</span><span class="cos-tag">成像镜头</span><span class="cos-tag">冷暖色温差</span></div>
+        <p>相机 A7C2 机内色温固定在 5500K。顶部前方用南光常亮灯加成像镜头（6500K）打出一束集中聚光框住角色与书堆，椅凳下方藏一盏南光方块灯（5000K）轻轻托亮下半身暗部，左侧低位补思锐 T30 棒灯（6500K）拉出书脊纹理。</p>
+        <a href="https://www.xiaohongshu.com/explore/68d12bfb000000000e0335cd?xsec_token=ABLqCbOv0bUZQQpSyJdn8T0aunIewuGhFxshoXLL3cKhA=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">看原帖 ↗</a>
+        <aside class="mini-memo clip-memo" aria-label="色温巧思"><span class="mini-memo-label">色温巧思</span>成像灯直接切光斑比后期硬压暗角自然得多；把辅助方块灯藏在椅子或台阶死角里，既提亮袜子腿部细节又不会穿帮。</aside>
+      </div></article><article class="story pictured has-note"><figure><button type="button" class="zoom-btn" data-zoom-btn="1" aria-label="放大查看：白棚四灯与米菠萝反光板｜附画面发平避坑总结"><img src="./assets/item_07.webp" alt="白棚四灯与米菠萝反光板｜附画面发平避坑总结" loading="lazy" decoding="async"></button><figcaption>俯拍灯位与复盘 · 克洛洛</figcaption></figure>
+      <div class="storycopy">
+        <small>2026-11-18 · 小红书 · 克洛洛 · 白棚四灯复盘</small>
+        <h2>白棚四灯与米菠萝反光板｜附画面发平避坑总结</h2>
+        <div class="cos-tags"><span class="cos-tag">白棚通用</span><span class="cos-tag">四灯配反光板</span><span class="cos-tag">避坑复盘</span></div>
+        <p>左前方高位矩形柔光箱下压当主光，正面偏下加一盏低功率漫射光轻提暗部，人物身后左右两盏背景光斜打白墙光斑把主体分开，右侧立两块米菠萝按需要切白面补亮或黑面压对比。作者复盘指出：缺少面部专属高光灯或大景漫射过强时，阴影被吃掉，成片会发平。</p>
+        <a href="https://www.xiaohongshu.com/explore/6afd69300000000025012399?xsec_token=ABF8nR0L728inUFfNyhF88gL73XXX0TKNj-f-n9rCTtzk=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">看原帖 ↗</a>
+        <aside class="mini-memo clip-memo" aria-label="实用调整"><span class="mini-memo-label">实用调整</span>拍大景全身时先把正面漫射辅光降档或关掉，只留右侧米菠萝黑面吸光保住下颌与侧身阴影，立体度马上回来。</aside>
       </div></article>
     </section>
 
@@ -1066,9 +1058,9 @@ dialog.lightbox-dialog::backdrop,dialog.archive-dialog::backdrop{
             <h3 class="master-nameplate">Koichi｜前景花枝散景与脸部碎光斑</h3>
             <span class="master-style">日系自然光 · 电影感</span>
           </div>
-          <figure class="master-frame"><button type="button" class="zoom-btn" data-zoom-btn="1" aria-label="放大查看：Koichi｜前景花枝散景与脸部碎光斑"><img src="./assets/item_11.webp" alt="Koichi｜前景花枝散景与脸部碎光斑" loading="lazy" decoding="async"></button><figcaption>作品整理 · 美学观察室（认识100位摄影师 4/100）</figcaption></figure>
+          <figure class="master-frame"><button type="button" class="zoom-btn" data-zoom-btn="1" aria-label="放大查看：Koichi｜前景花枝散景与脸部碎光斑"><img src="./assets/item_10.webp" alt="Koichi｜前景花枝散景与脸部碎光斑" loading="lazy" decoding="async"></button><figcaption>作品整理 · 美学观察室（认识100位摄影师 4/100）</figcaption></figure>
           <div class="master-points">
-            <p><span class="master-point-label">画面看点</span>把大朵白花凑到镜头边缘虚化成柔和前景，只让穿叶而过的几缕碎日光精准打在脸颊与单只眼睛里，眼神光和暗部肤色反差控制得极有呼吸感。</p>
+            <p><span class="master-point-label">画面看点</span>把大朵白花凑到镜头边缘虚化成柔和前景，只让穿叶而过的几缕碎日光精准打在脸颊与单只眼睛里，眼神光和暗部肤色反差控制得极有通透感。</p>
             <p><span class="master-point-label">Cos 借鉴</span>外景拍日系校园或和风角色时，别总追求画面一尘不染。随手拉一枝浅色花叶贴近镜头前做前景虚化，让自然斑驳光映在一侧眼角和鼻梁上，成片质感和普通糖水片马上不同。</p>
           </div>
           <a href="https://www.xiaohongshu.com/explore/6a19361e000000003701d151?xsec_token=ABxhEqLlBQotgyflbeQdakGED1ygdtWjAS0AHpYglOqlk=&amp;xsec_source=pc_search" target="_blank" rel="noopener noreferrer">看原帖赏析 ↗</a>
@@ -1078,7 +1070,7 @@ dialog.lightbox-dialog::backdrop,dialog.archive-dialog::backdrop{
             <h3 class="master-nameplate">Thomas Alber｜单束斜射窗光的雕塑明暗</h3>
             <span class="master-style">极简硬光 · 情绪肖像</span>
           </div>
-          <figure class="master-frame"><button type="button" class="zoom-btn" data-zoom-btn="1" aria-label="放大查看：Thomas Alber｜单束斜射窗光的雕塑明暗"><img src="./assets/item_12.webp" alt="Thomas Alber｜单束斜射窗光的雕塑明暗" loading="lazy" decoding="async"></button><figcaption>作品整理 · 审美提升（DAY98）</figcaption></figure>
+          <figure class="master-frame"><button type="button" class="zoom-btn" data-zoom-btn="1" aria-label="放大查看：Thomas Alber｜单束斜射窗光的雕塑明暗"><img src="./assets/item_11.webp" alt="Thomas Alber｜单束斜射窗光的雕塑明暗" loading="lazy" decoding="async"></button><figcaption>作品整理 · 审美提升（DAY98）</figcaption></figure>
           <div class="master-points">
             <p><span class="master-point-label">画面看点</span>没有任何复杂道具，只靠一束斜切过窗边的硬阳光勾出手背、衬衫褶皱和侧脸线条，后墙只留半块斜光斑，其余角落全部压进浓重阴影。</p>
             <p><span class="master-point-label">Cos 借鉴</span>在室内影棚或民宿拍正剧、悬疑或高反差情绪向角色时，不妨关掉房间吸顶灯，只留一侧斜射强光，让模特抬手轻托下颌顺着光束微仰头，极简布景反而最显高级。</p>
@@ -1106,7 +1098,7 @@ dialog.lightbox-dialog::backdrop,dialog.archive-dialog::backdrop{
     <button type="button" class="modal-close" id="archiveClose" aria-label="关闭">×</button>
     <h3>绫语外拍签 · 往期合集</h3>
     <ul class="archive-list" id="archiveList">
-      <li><a class="archive-link" href="./"><b>2026-12-11</b> · 绫语外拍签 · 西安试刊<br><span class="archive-title">西安冬日外拍与 Cosplay 摄影参考（动作 / 机位 / 布光 / 大师 / 调色）</span></a></li>
+      <li><a class="archive-link" href="./"><b>2026-12-11</b> · 绫语外拍签 · 西安试刊 v2<br><span class="archive-title">西安冬日外拍与 Cosplay 摄影参考（同季机位 / 四套布光 / 动作 / 大师）</span></a></li>
     </ul>
   </div>
 </dialog>
